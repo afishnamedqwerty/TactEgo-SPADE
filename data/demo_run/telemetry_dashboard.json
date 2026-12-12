@@ -1,0 +1,243 @@
+{
+  "kpi_1_ingestion_retargeting_yield": {
+    "stage1": {
+      "total_clips": 2.0,
+      "passed_clips": 2.0,
+      "pass_rate": 1.0,
+      "mean_reproj_err_px": 0.7653201595025076
+    },
+    "stage2": {
+      "total_episodes": 2.0,
+      "passed_episodes": 2.0,
+      "admission_rate": 1.0,
+      "mean_sqp_ms": 5.687648960803118,
+      "mean_pos_err_m": 0.009894269052892923,
+      "mean_rot_err_deg": 3.5363795347587614
+    },
+    "phase0_calibration": {
+      "hydroelastic_emd": 0.0005510220130077285,
+      "hydroelastic_passed": 1.0,
+      "sim_steps_per_sec": 78884.41638376344
+    }
+  },
+  "kpi_2_tactile_estimation_fidelity": {
+    "mpjpe_mm": 15.426252365112305,
+    "joint_angle_mae_deg": 0.7375953197479248,
+    "taxel_pearson_r": 0.9845201062167178,
+    "pressure_emd": 0.044969136023186085,
+    "peak_pressure_mae_kpa": 0.28353047370910645,
+    "contact_f1": 1.0,
+    "contact_iou": 1.0,
+    "chamfer_dist_mm": 68.51308171947797,
+    "force_mag_mae_n": 0.4542088806629181,
+    "force_angle_err_deg": 2.887364149093628,
+    "net_wrench_force_err_n": 1.1082490682601929,
+    "net_wrench_torque_err_nm": 0.0,
+    "rel_force_mae_pct": 17.89609992446418
+  },
+  "kpi_3_spade_curriculum_health": [
+    {
+      "iteration": 1,
+      "candidates_generated": 6,
+      "compile_pass_rate": 1.0,
+      "feasibility_pass_rate": 1.0,
+      "observability_rejection_rate": 0.0,
+      "admitted_count": 4,
+      "mean_r_hint": 0.8959812496019447,
+      "mean_r_student": 0.3400433798307094,
+      "mean_regret": 0.5559378697712354,
+      "memory_diversity_entropy": 2.306668725404531,
+      "grpo_loss": -0.06428933888673782,
+      "student_loss": 0.392026840398709,
+      "cosmos_audit_pass_rate": 1.0,
+      "benchmark_success_by_domain": {
+        "fragile_pinch": 0.9375,
+        "low_mu_shear_lift": 0.0625,
+        "blind_in_hand_reorientation": 0.875,
+        "articulated_detent": 1.0,
+        "deformable_compliance": 0.875
+      },
+      "mean_benchmark_success": 0.75,
+      "mean_benchmark_force_mae": 0.0549261212348938
+    },
+    {
+      "iteration": 2,
+      "candidates_generated": 6,
+      "compile_pass_rate": 1.0,
+      "feasibility_pass_rate": 1.0,
+      "observability_rejection_rate": 0.0,
+      "admitted_count": 4,
+      "mean_r_hint": 0.9028979799021847,
+      "mean_r_student": 0.5925927438597748,
+      "mean_regret": 0.31030523604240984,
+      "memory_diversity_entropy": 2.1666444725414893,
+      "grpo_loss": -0.028199616819620132,
+      "student_loss": 0.15646511238689223,
+      "cosmos_audit_pass_rate": 1.0,
+      "benchmark_success_by_domain": {
+        "fragile_pinch": 1.0,
+        "low_mu_shear_lift": 0.0,
+        "blind_in_hand_reorientation": 0.0625,
+        "articulated_detent": 0.0,
+        "deformable_compliance": 0.9375
+      },
+      "mean_benchmark_success": 0.4,
+      "mean_benchmark_force_mae": 0.04485228955745697
+    },
+    {
+      "iteration": 3,
+      "candidates_generated": 6,
+      "compile_pass_rate": 1.0,
+      "feasibility_pass_rate": 1.0,
+      "observability_rejection_rate": 0.0,
+      "admitted_count": 4,
+      "mean_r_hint": 0.9291671721831615,
+      "mean_r_student": 0.7169387185055278,
+      "mean_regret": 0.21222845367763368,
+      "memory_diversity_entropy": 2.2740780750380525,
+      "grpo_loss": -0.03939256817102432,
+      "student_loss": 0.10966772865504026,
+      "cosmos_audit_pass_rate": 1.0,
+      "benchmark_success_by_domain": {
+        "fragile_pinch": 1.0,
+        "low_mu_shear_lift": 0.0,
+        "blind_in_hand_reorientation": 1.0,
+        "articulated_detent": 1.0,
+        "deformable_compliance": 1.0
+      },
+      "mean_benchmark_success": 0.8,
+      "mean_benchmark_force_mae": 0.040778443962335584
+    },
+    {
+      "iteration": 4,
+      "candidates_generated": 6,
+      "compile_pass_rate": 1.0,
+      "feasibility_pass_rate": 1.0,
+      "observability_rejection_rate": 0.0,
+      "admitted_count": 4,
+      "mean_r_hint": 0.9262746537941092,
+      "mean_r_student": 0.6935437528983407,
+      "mean_regret": 0.2327309008957684,
+      "memory_diversity_entropy": 2.292757044682885,
+      "grpo_loss": -0.010748010128736496,
+      "student_loss": 0.13966466688240567,
+      "cosmos_audit_pass_rate": 1.0,
+      "benchmark_success_by_domain": {
+        "fragile_pinch": 1.0,
+        "low_mu_shear_lift": 1.0,
+        "blind_in_hand_reorientation": 1.0,
+        "articulated_detent": 1.0,
+        "deformable_compliance": 1.0
+      },
+      "mean_benchmark_success": 1.0,
+      "mean_benchmark_force_mae": 0.03775576129555702
+    },
+    {
+      "iteration": 5,
+      "candidates_generated": 6,
+      "compile_pass_rate": 1.0,
+      "feasibility_pass_rate": 1.0,
+      "observability_rejection_rate": 0.0,
+      "admitted_count": 4,
+      "mean_r_hint": 0.9153707269309225,
+      "mean_r_student": 0.4788065286542194,
+      "mean_regret": 0.436564198276703,
+      "memory_diversity_entropy": 2.2879376735965247,
+      "grpo_loss": -0.022034885361790657,
+      "student_loss": 0.1097585610114038,
+      "cosmos_audit_pass_rate": 1.0,
+      "benchmark_success_by_domain": {
+        "fragile_pinch": 1.0,
+        "low_mu_shear_lift": 1.0,
+        "blind_in_hand_reorientation": 1.0,
+        "articulated_detent": 1.0,
+        "deformable_compliance": 1.0
+      },
+      "mean_benchmark_success": 1.0,
+      "mean_benchmark_force_mae": 0.050146983563899995
+    }
+  ],
+  "kpi_4_visual_tactile_alignment": {
+    "processed_clips": 2.0,
+    "passed_clips": 2.0,
+    "audit_pass_rate": 1.0,
+    "mean_mask_iou": 1.0,
+    "mean_optical_flow": 1.0,
+    "mean_cosmos_reason": 0.9932698408741272,
+    "clean_sim_vs_cosmos_action_l1_gap": 0.0016566428530495614,
+    "clean_sim_vs_cosmos_force_mae_gap_n": 0.002103122358676046,
+    "num_clips_evaluated": 4
+  },
+  "kpi_5_physical_safety_dexterity": {
+    "heldout_task_success_rate": 1.0,
+    "fragility_overpressure_viol_rate": 0.0,
+    "unplanned_slip_drop_rate": 0.0,
+    "micro_slip_recovery_rate": 1.0
+  },
+  "static_dr_comparison": {
+    "spade_mean_success": 1.0,
+    "static_dr_mean_success": 0.7600000023841857,
+    "absolute_gain": 0.23999999761581425,
+    "spade_by_domain": {
+      "fragile_pinch": 1.0,
+      "low_mu_shear_lift": 1.0,
+      "blind_in_hand_reorientation": 1.0,
+      "articulated_detent": 1.0,
+      "deformable_compliance": 1.0
+    },
+    "static_dr_by_domain": {
+      "fragile_pinch": 0.949999988079071,
+      "low_mu_shear_lift": 0.0,
+      "blind_in_hand_reorientation": 0.949999988079071,
+      "articulated_detent": 1.0,
+      "deformable_compliance": 0.9000000357627869
+    }
+  },
+  "section8_phased_roadmap_gates": [
+    {
+      "phase": "Phase 0: Core Contracts & Sim Foundation",
+      "passed": true,
+      "metrics": {
+        "sim_steps_per_sec": 78884.41638376344,
+        "hydroelastic_emd": 0.0005510220130077285
+      },
+      "criteria": "sim >= 40,000 steps/s AND Drake Hydroelastic EMD <= 8%"
+    },
+    {
+      "phase": "Phase 1: Stage 1 & 2 Ingestion + Retargeting Factory",
+      "passed": true,
+      "metrics": {
+        "stage2_admission_rate": 1.0
+      },
+      "criteria": "GPU replay admission rate >= 35% (<= 1.5 cm / 10 deg drift)"
+    },
+    {
+      "phase": "Phase 2: Async Cosmos Visual-Tactile Bridge",
+      "passed": true,
+      "metrics": {
+        "cosmos_audit_pass_rate": 1.0,
+        "contact_f1": 1.0
+      },
+      "criteria": "Cosmos audit pass >= 80% (IoU>=0.90, Reason>=0.85) AND Contact F1 >= 0.70"
+    },
+    {
+      "phase": "Phase 3: Tactile-SPADE Closed-Loop MVP",
+      "passed": false,
+      "metrics": {
+        "ed_compile_pass_rate": 1.0,
+        "spade_vs_dr_gain": 0.23999999761581425
+      },
+      "criteria": "ED compile/physics/obs pass >= 75% AND >= +25% gain vs Static DR on 5 domains"
+    },
+    {
+      "phase": "Phase 4: Scale-Out & Sim-to-Real Safety Readiness",
+      "passed": false,
+      "metrics": {
+        "heldout_success": 1.0,
+        "fragility_viol_rate": 0.0,
+        "rel_force_mae_pct": 17.89609992446418
+      },
+      "criteria": "Success >= 80%, fragility violations <= 5%, online 3D force MAE <= 15%"
+    }
+  ]
+}

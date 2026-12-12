@@ -1,0 +1,15 @@
+{
+  "attributes": {
+    "episode_id": "human_ego_clip_001_hoi_000",
+    "fps": 30.0,
+    "T": 36,
+    "object_asset_uri": "reconstructed://ego_clip_001_hoi_000_template_v2048.obj",
+    "object_is_articulated": false,
+    "has_object_dof_q": false,
+    "reproj_err_px": 0.758719599610818,
+    "interpenetration_cm3": 0.01488183709597024,
+    "temporal_jitter_m": 0.0012084095505997539
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

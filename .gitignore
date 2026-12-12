@@ -1,0 +1,4 @@
+.venv/
+junkyard/
+.pytest_cache/
+assets/

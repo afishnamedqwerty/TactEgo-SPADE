@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.21.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tactile-spade"
+version = "1.0.0"
+description = "Tactile-SPADE: Scalable Egocentric Vision-to-Force Ingestion, Kineto-Static URDF Retargeting, Generative Sim-to-Real Bridging, and Closed-Loop Tactile Self-Play Environment Design"
+readme = "spec.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0,<3.0.0",
+    "scipy>=1.11.0",
+    "torch>=2.1.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.5.0",
+    "zarr>=3.0.0",
+    "pyarrow>=15.0.0",
+    "duckdb>=1.0.0",
+    "osqp>=0.6.5",
+    "pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+full = [
+    "ray[data]>=2.10.0",
+    "trimesh>=4.0.0",
+]
+
+[project.scripts]
+tactile-spade = "tactile_spade.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tactile_spade"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

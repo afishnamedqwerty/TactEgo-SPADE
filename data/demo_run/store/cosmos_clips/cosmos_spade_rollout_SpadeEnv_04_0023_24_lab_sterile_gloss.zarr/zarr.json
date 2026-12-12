@@ -1,0 +1,21 @@
+{
+  "attributes": {
+    "clip_id": "cosmos_spade_rollout_SpadeEnv_04_0023_24_lab_sterile_gloss",
+    "source_robot_episode_id": "spade_rollout_SpadeEnv_04_0023_24",
+    "fps": 16.0,
+    "T": 10,
+    "prompt": "Egocentric POV of a brushed-aluminum dexterous robotic hand turning an articulated rotary detent knob on a glossy white laboratory instrument panel under bright LED light.",
+    "negative_prompt": "floating fingers, fused digits, interpenetrating mesh, cartoon, low contrast",
+    "controlnet_spec_json": "{\"model\": \"nvidia/Cosmos-Transfer2.5-2B/robot-multiview-control\", \"prompt\": \"Egocentric POV of a brushed-aluminum dexterous robotic hand turning an articulated rotary detent knob on a glossy white laboratory instrument panel under bright LED light.\", \"negative_prompt\": \"floating fingers, fused digits, interpenetrating mesh, cartoon, low contrast\", \"video_config\": {\"fps\": 16, \"resolution\": \"480p\", \"autoregressive_sliding_window\": true}, \"controlnet_specs\": {\"depth\": {\"video_path\": \"s3://tactile-spade/controls/spade_rollout_SpadeEnv_04_0023_24/depth.mp4\", \"control_weight\": 0.85}, \"segmentation\": {\"video_path\": \"s3://tactile-spade/controls/spade_rollout_SpadeEnv_04_0023_24/seg.mp4\", \"control_weight\": 0.9}, \"edge\": {\"video_path\": \"s3://tactile-spade/controls/spade_rollout_SpadeEnv_04_0023_24/edge.mp4\", \"control_weight\": 0.7}, \"vis_blur\": {\"video_path\": \"s3://tactile-spade/controls/spade_rollout_SpadeEnv_04_0023_24/rgb.mp4\", \"control_weight\": 0.25}}}",
+    "mask_iou_score": 1.0,
+    "cosmos_reason_score": 0.9951447559928904,
+    "passed_audit": true,
+    "domain_tags": [
+      "glossy-surface",
+      "articulated-detent",
+      "lab-panel"
+    ]
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

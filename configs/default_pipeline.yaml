@@ -1,0 +1,151 @@
+# Tactile-SPADE Declarative Pipeline Configuration (Reference Default)
+project_name: tactile-spade
+version: "1.0"
+seed: 42
+device: auto  # "cuda" if available else "cpu"
+
+robot:
+  name: allegro_hand_v4_tactile
+  urdf_path: assets/urdf/allegro_hand_v4_tactile.urdf
+  num_wrist_dof: 6
+  num_finger_dof: 16
+  num_total_dof: 22
+  num_tactile_pads: 16
+  pad_grid_h: 8
+  pad_grid_w: 8
+  num_taxels: 1024  # 16 * 8 * 8
+  max_contacts: 32
+  sim_dt: 0.0083333333  # 1/120 s
+  control_hz: 30.0
+  tactile_hz: 240.0
+
+simulator:
+  backend: isaac_lab_compat  # isaac_lab_compat | isaac_lab | mjx
+  offline_qa_backend: drake_hydroelastic
+  num_envs_eval: 256
+  num_envs_train: 4096
+  gravity: [0.0, 0.0, -9.81]
+  compliant_tactile:
+    youngs_modulus_eff: 1.8e5      # Pa / m^(3/2) effective Hunt-Crossley stiffness
+    damping_alpha: 0.25            # Viscoelastic Hunt-Crossley damping coefficient
+    shear_stiffness_kt: 6.0e4      # Regularized Coulomb tangential stiffness
+    friction_mu_default: 0.55
+    epsilon_vel: 1.0e-4
+    dr_youngs_scale: [0.5, 2.0]
+    dr_damping_scale: [0.6, 1.5]
+    dr_taxel_noise_std_pa: 150.0
+    dr_crosstalk_sigma: [0.5, 2.0]
+    dr_dead_taxel_prob: 0.10
+
+stage1:
+  fps: 30.0
+  hoi_sample_hz: 5.0
+  clip_pad_sec: 0.5
+  min_clip_sec: 2.0
+  max_clip_sec: 8.0
+  min_laplacian_var: 35.0
+  max_hand_occlusion: 0.70
+  object_num_verts: 2048
+  mano_num_verts: 778
+  uv_map_size: 128
+  palm_width_prior_m: 0.085
+  irm_iterations: 3
+  irm_hidden_dim: 512
+  irm_num_heads: 4
+  fusion:
+    planarity_radius_m: 0.015
+    curvature_sigma: 18.0
+    gamma_ep_weight: 0.65
+    beta_ep_logit: 2.2
+    ep_contact_threshold: 0.15
+    sdf_proximity_band_m: 0.008
+    hysteresis_on: 0.60
+    hysteresis_off: 0.35
+    savgol_window: 7
+    savgol_polyorder: 2
+  gate:
+    max_reproj_err_px: 6.0
+    max_interpenetration_cm3: 2.0
+    max_temporal_jitter_m: 0.025
+
+stage2:
+  sqp:
+    horizon: 10
+    w_wrench: 20.0
+    w_patch: 50.0
+    w_press: 10.0
+    w_kin: 1.0
+    w_smooth: 0.5
+    w_tau: 0.05
+    epsilon_comp_m: 0.002
+    self_collision_min_m: 0.002
+    friction_cone_facets: 8
+    sinkhorn_eps: 0.05
+    sinkhorn_iters: 25
+    kp_impedance: 18.0
+    kd_impedance: 1.8
+    mass_hypotheses_kg: [0.08, 0.20, 0.45, 0.85]
+    mu_hypotheses: [0.35, 0.55, 0.80]
+  gate:
+    max_pos_err_m: 0.015
+    max_rot_err_deg: 10.0
+    min_contact_duration_ratio: 0.90
+    max_penetration_m: 0.006
+    max_torque_sat_ms: 100.0
+
+stage3:
+  cosmos_transfer_model: nvidia/Cosmos-Transfer2.5-2B/robot-multiview-control
+  cosmos_predict_model: nvidia/Cosmos-Predict2.5-2B
+  cosmos_reason_model: nvidia/Cosmos-Reason2-7B
+  render_fps: 16
+  render_height: 480
+  render_width: 832
+  control_weights:
+    depth: 0.85
+    segmentation: 0.90
+    edge: 0.70
+    vis_blur: 0.25
+  audit_gate:
+    min_mask_iou: 0.90
+    min_reason_score: 0.85
+
+stage4:
+  num_iterations: 5
+  ed_group_size: 8
+  candidates_per_iter: 64
+  admit_top_b: 16
+  rollouts_per_env: 256
+  cosmos_vis_per_env: 100
+  feasibility_threshold: 0.75
+  tactile_err_amplifier: 0.50
+  dedup_lambda: 0.25
+  grpo_clip_eps: 0.20
+  grpo_kl_beta: 0.04
+  probing_window_sec: 0.75
+  probing_force_ceiling_n: 2.0
+  observability_min_r2: 0.35
+  replay_frontier_ratio: 0.70
+  verifier_weights:
+    gamma: 0.99
+    lambda_frag: 0.15
+    lambda_slip: 0.50
+    alpha_q: 1.0
+    alpha_p: 0.20
+    alpha_c: 2.0
+    alpha_f: 0.50
+  student_loss_weights:
+    lambda_q: 1.0
+    lambda_p: 0.5
+    lambda_c: 1.0
+    lambda_f: 1.0
+
+storage:
+  root_dir: data/tactile_spade_store
+  zarr_chunk_t: 64
+  compression: blosc
+
+compute:
+  physics_pool_fraction: 0.40
+  cosmos_pool_fraction: 0.35
+  designer_policy_pool_fraction: 0.25
+  ray_enabled: false
