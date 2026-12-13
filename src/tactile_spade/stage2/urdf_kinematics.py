@@ -198,8 +198,11 @@ class RobotHandURDFModel:
             regions=region_list,
         )
 
-        # Canonical fingertip link names for warm-start IK and patch tracking
-        self.fingertip_links = ["thumb_tip", "index_tip", "middle_tip", "ring_tip"]
+        # Canonical fingertip link names for warm-start IK and patch tracking (morphology-agnostic)
+        default_tips = ["thumb_tip", "index_tip", "middle_tip", "ring_tip"]
+        self.fingertip_links = [n for n in default_tips if n in self.link_to_id]
+        if not self.fingertip_links:
+            self.fingertip_links = [n for n in self.link_names if "tip" in n]
         self.fingertip_link_ids = [self.link_to_id[n] for n in self.fingertip_links]
 
         # Precompute static kinematic chain metadata and ancestor sets for O(1)-pass analytical Jacobians

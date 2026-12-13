@@ -1,0 +1,80 @@
+#usda 1.0
+(
+    doc = "Tactile-SPADE v2.0 SceneTaskIR: robotic_surgery_suturing_102 (robotic_surgery_micro_manipulation)"
+    defaultPrim = "World"
+    metersPerUnit = 1.0
+    upAxis = "Z"
+    customLayerData = {
+        string irHash = "31cfc73620d691f772b292507de1bea6c9d494ac3819ac40c69c8094181e3914"
+        string domainName = "robotic_surgery_micro_manipulation"
+        double simHz = 500.0
+    }
+)
+
+def Xform "World" {
+    def PhysicsScene "PhysicsScene" {
+        vector3f physics:gravityDirection = (0.0, 0.0, -9.81)
+        float physics:gravityMagnitude = 1.0
+        string newton:solver = "XPBD_Featherstone_MPM"
+        double newton:timeStepsPerSecond = 500.0
+    }
+
+    def Xform "Robot" (
+        customData = { string urdfPath = "assets/urdf/humanoid_bimanual_tactile.urdf"; string embodiment = "humanoid_surgical" }
+    ) {
+        double3 xformOp:translate = (-0.48, 0.0, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        bool spade:enableLocomotion = false
+        bool spade:enableBimanual = true
+    }
+
+    def Cube "soft_tissue_phantom" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMaterialAPI", "PhysxDeformableBodyAPI", "NewtonSoftBodyAPI"]
+    ) {
+        double3 xformOp:translate = (0.25, 0.0, 0.86)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        double size = 1.0
+        float3 xformOp:scale = (0.14, 0.14, 0.035)
+        float physics:mass = 0.32
+        float physics:staticFriction = 0.22
+        float physics:dynamicFriction = 0.16
+        float newton:youngsModulus = 22000.0
+        float newton:poissonsRatio = 0.46
+        float newton:damping = 0.45
+        float spade:fragilityCeilingPa = 14000.0
+        float spade:tearStressPa = 15000.0
+    }
+
+    def Cube "surgical_suture_thread" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMaterialAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxParticleClothAPI", "NewtonClothShellAPI"]
+    ) {
+        double3 xformOp:translate = (0.25, 0.02, 0.885)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        double size = 1.0
+        float3 xformOp:scale = (0.12, 0.004, 0.002)
+        float physics:mass = 0.002
+        float physics:staticFriction = 0.264
+        float physics:dynamicFriction = 0.42
+        float newton:youngsModulus = 1500000.0
+        float newton:poissonsRatio = 0.38
+        float newton:damping = 0.25
+        float spade:fragilityCeilingPa = 12000.0
+        float spade:tearStressPa = 250000.0
+    }
+
+    def Cube "irrigation_fluid_film" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMaterialAPI", "NewtonSurfaceFilmAPI"]
+    ) {
+        double3 xformOp:translate = (0.25, 0.0, 0.878)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        double size = 1.0
+        float3 xformOp:scale = (0.14, 0.14, 0.002)
+        float physics:mass = 0.005
+        float physics:staticFriction = 0.15
+        float physics:dynamicFriction = 0.42
+        float newton:youngsModulus = 180000.0
+        float newton:poissonsRatio = 0.38
+        float newton:damping = 0.25
+        float spade:fragilityCeilingPa = 25000.0
+    }
+}

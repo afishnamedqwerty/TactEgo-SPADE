@@ -1,0 +1,53 @@
+# Tactile-SPADE Third-Party Integrations Manifest
+# Fill in local checkpoint paths, cluster endpoints, or API key env vars to upgrade
+# each subsystem from local surrogate mode to live cluster/production backends.
+
+compute_and_storage:
+  ray_address: null                  # e.g., "auto" on Slurm/Ray cluster
+  object_store_uri: "data/tactile_spade_store"  # e.g., "s3://tactile-spade-bucket/store" or "/lustre/tactile_spade"
+  vector_db_provider: "duckdb_local" # "duckdb_local" | "milvus" | "qdrant"
+  vector_db_uri: null                # e.g., "http://milvus.internal:19530" or "http://qdrant.internal:6333"
+
+stage1_perception:
+  video_decoder: "auto"              # "auto" (prefers decord -> av -> cv2 -> numpy)
+  hamer_ckpt: null                   # e.g., "/checkpoints/hamer/hamer_vit_h.ckpt"
+  grounded_sam2_ckpt: null           # e.g., "/checkpoints/sam2/sam2.1_hiera_large.pt"
+  droid_slam_ckpt: null              # e.g., "/checkpoints/droid_slam/droid.pth"
+  dinov2_model: "facebook/dinov2-large"
+  openclip_model: "ViT-L-14"
+  sam3d_trellis_ckpt: null           # e.g., "/checkpoints/trellis/trellis_image_large.safetensors"
+  foundationpose_ckpt: null          # e.g., "/checkpoints/foundationpose/model_best.pth"
+  egophi_ckpt: null                  # e.g., "/checkpoints/egophi/egophi_irm3_vitb16.pt"
+  pressureformer_ckpt: null          # e.g., "/checkpoints/egopressure/pressureformer_cvpr25.pt"
+
+stage2_kinematics_and_physics:
+  pinocchio_enabled: true            # Auto-used if `pinocchio` is installed
+  dex_retargeting_enabled: true      # Auto-used if `dex_retargeting` is installed
+  primary_gpu_backend: "newton_isaac_lab"  # "newton_isaac_lab" | "mujoco_mjx"
+  sim2sim_cross_check_backend: "mujoco_mjx"
+  drake_hydroelastic_qa: true        # Auto-uses `pydrake` when installed
+
+stage3_nvidia_cosmos:
+  api_key_env: "NGC_API_KEY"
+  transfer_2_5_endpoint: null        # e.g., "https://ai.api.nvidia.com/v1/cosmos/transfer2.5" or Ray Serve URL
+  predict_2_5_endpoint: null         # e.g., "http://cosmos-pool.internal:8001/v1/predict"
+  reason_2_endpoint: null            # e.g., "http://cosmos-pool.internal:8002/v1/reason"
+
+stage4_foundation_and_policy:
+  task_planner_and_ed:
+    provider: "local_structured"     # "openai_compatible" | "gemini" | "anthropic" | "local_wam_checkpoint" | "local_structured"
+    model_name: "gemini-2.5-pro"     # or "Qwen/Qwen2.5-Coder-32B-Instruct", "gpt-5", "claude-sonnet-4"
+    endpoint_url: null               # e.g., "http://vllm-ed-pool.internal:8000/v1/chat/completions"
+    api_key_env: "TACTILE_SPADE_LLM_API_KEY"
+    checkpoint_path: null            # For local_wam_checkpoint
+  student_policy_backbone:
+    architecture: "action_chunked_vla_wam"
+    pretrained_checkpoint: null      # e.g., "/checkpoints/vla/groot_n1_or_pi0_base.pt"
+    freeze_vision_backbone: false
+
+hardware_and_safety:
+  ros2_enabled: false
+  tactile_sensor_driver: "sim_sdf_elastomer"  # "gelsight_mini" | "digit" | "uskin_xela" | "sim_sdf_elastomer"
+  wrist_ft_driver: "sim_ft"                   # "ati_netft" | "robotiq_ft300" | "sim_ft"
+  cbf_hard_safety_shield: true
+  real2sim_auto_ingest: true

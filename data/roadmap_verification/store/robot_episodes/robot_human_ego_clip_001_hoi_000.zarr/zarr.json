@@ -1,0 +1,43 @@
+{
+  "attributes": {
+    "episode_id": "robot_human_ego_clip_001_hoi_000",
+    "source_human_id": "human_ego_clip_001_hoi_000",
+    "urdf_hash": "6754896fef5a0e40f41dc2ebe9a8a16982645233ab3f2929506a9d742bf8d5fd",
+    "joint_names": [
+      "wrist_tx",
+      "wrist_ty",
+      "wrist_tz",
+      "wrist_rx",
+      "wrist_ry",
+      "wrist_rz",
+      "index_mcp_abd",
+      "index_mcp_flex",
+      "index_pip_flex",
+      "index_dip_flex",
+      "middle_mcp_abd",
+      "middle_mcp_flex",
+      "middle_pip_flex",
+      "middle_dip_flex",
+      "ring_mcp_abd",
+      "ring_mcp_flex",
+      "ring_pip_flex",
+      "ring_dip_flex",
+      "thumb_cmc_rot",
+      "thumb_cmc_abd",
+      "thumb_mcp_flex",
+      "thumb_ip_flex"
+    ],
+    "sim_dt": 0.0083333333,
+    "T": 36,
+    "has_object_dof_q": false,
+    "verified_physics_json": "{\"mass\": 0.08, \"mu_static\": 0.35, \"mu_dyn\": 0.2975, \"stiffness_k\": 180000.0, \"damping_c\": 0.25}",
+    "replay_pos_err_m": 0.009645750746130943,
+    "replay_rot_err_rad": 0.06252925843000412,
+    "tactile_taxonomy_tags": [
+      "fragile-pinch",
+      "precision-shear"
+    ]
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

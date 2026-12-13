@@ -1,0 +1,138 @@
+#usda 1.0
+(
+    doc = "Tactile-SPADE v2.0 SceneTaskIR: kitchen_dishwasher_workflow_101 (kitchen_dishwasher_and_counter)"
+    defaultPrim = "World"
+    metersPerUnit = 1.0
+    upAxis = "Z"
+    customLayerData = {
+        string irHash = "1c7f18be7743b67624e2f64579aa2e3e4466d42cbfbcc11da2360dcddca4f662"
+        string domainName = "kitchen_dishwasher_and_counter"
+        double simHz = 240.0
+    }
+)
+
+def Xform "World" {
+    def PhysicsScene "PhysicsScene" {
+        vector3f physics:gravityDirection = (0.0, 0.0, -9.81)
+        float physics:gravityMagnitude = 1.0
+        string newton:solver = "XPBD_Featherstone_MPM"
+        double newton:timeStepsPerSecond = 240.0
+    }
+
+    def Xform "Robot" (
+        customData = { string urdfPath = "assets/urdf/humanoid_bimanual_tactile.urdf"; string embodiment = "humanoid_bimanual" }
+    ) {
+        double3 xformOp:translate = (-0.5, 0.0, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        bool spade:enableLocomotion = true
+        bool spade:enableBimanual = true
+    }
+
+    def Cube "dishwasher_door" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMaterialAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    ) {
+        double3 xformOp:translate = (0.48, -0.55, 0.42)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        double size = 1.0
+        float3 xformOp:scale = (0.6, 0.06, 0.72)
+        float physics:mass = 6.5
+        float physics:staticFriction = 0.55
+        float physics:dynamicFriction = 0.42
+        float newton:youngsModulus = 180000.0
+        float newton:poissonsRatio = 0.38
+        float newton:damping = 0.25
+        float spade:fragilityCeilingPa = 25000.0
+        string spade:articulationJoint = "door_hinge"
+        string spade:articulationType = "revolute"
+        float2 spade:articulationLimits = (0.0, 1.55)
+        float spade:detentTorqueNm = 0.45
+    }
+
+    def Cube "dishwasher_rack" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMaterialAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    ) {
+        double3 xformOp:translate = (0.48, -0.55, 0.36)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        double size = 1.0
+        float3 xformOp:scale = (0.52, 0.52, 0.12)
+        float physics:mass = 1.8
+        float physics:staticFriction = 0.45
+        float physics:dynamicFriction = 0.42
+        float newton:youngsModulus = 180000.0
+        float newton:poissonsRatio = 0.38
+        float newton:damping = 0.25
+        float spade:fragilityCeilingPa = 25000.0
+        string spade:articulationJoint = "rack_slide"
+        string spade:articulationType = "prismatic"
+        float2 spade:articulationLimits = (0.0, 0.45)
+        float spade:detentTorqueNm = 0.1
+    }
+
+    def Cylinder "ceramic_dinner_plate" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMaterialAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    ) {
+        double3 xformOp:translate = (0.25, 0.08870650112211079, 0.88)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        double radius = 0.13
+        double height = 0.02
+        float physics:mass = 0.42
+        float physics:staticFriction = 0.28
+        float physics:dynamicFriction = 0.22
+        float newton:youngsModulus = 180000.0
+        float newton:poissonsRatio = 0.38
+        float newton:damping = 0.25
+        float spade:fragilityCeilingPa = 16000.0
+    }
+
+    def Cube "kitchen_sponge" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMaterialAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxDeformableBodyAPI", "NewtonSoftBodyAPI"]
+    ) {
+        double3 xformOp:translate = (0.2, 0.22, 0.88)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        double size = 1.0
+        float3 xformOp:scale = (0.11, 0.07, 0.03)
+        float physics:mass = 0.06
+        float physics:staticFriction = 0.62
+        float physics:dynamicFriction = 0.42
+        float newton:youngsModulus = 42000.0
+        float newton:poissonsRatio = 0.38
+        float newton:damping = 0.25
+        float spade:fragilityCeilingPa = 28000.0
+    }
+
+    def Cube "counter_soap_film" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMaterialAPI", "NewtonSurfaceFilmAPI"]
+    ) {
+        double3 xformOp:translate = (0.22, 0.05, 0.86)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        double size = 1.0
+        float3 xformOp:scale = (0.6, 0.5, 0.002)
+        float physics:mass = 0.02
+        float physics:staticFriction = 0.22
+        float physics:dynamicFriction = 0.42
+        float newton:youngsModulus = 180000.0
+        float newton:poissonsRatio = 0.38
+        float newton:damping = 0.25
+        float spade:fragilityCeilingPa = 25000.0
+    }
+
+    def Cube "upper_cupboard_door" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMaterialAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    ) {
+        double3 xformOp:translate = (0.55, 0.3, 1.48)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        double size = 1.0
+        float3 xformOp:scale = (0.03, 0.45, 0.65)
+        float physics:mass = 3.1
+        float physics:staticFriction = 0.55
+        float physics:dynamicFriction = 0.42
+        float newton:youngsModulus = 180000.0
+        float newton:poissonsRatio = 0.38
+        float newton:damping = 0.25
+        float spade:fragilityCeilingPa = 25000.0
+        string spade:articulationJoint = "cupboard_hinge"
+        string spade:articulationType = "revolute"
+        float2 spade:articulationLimits = (0.0, 1.65)
+        float spade:detentTorqueNm = 0.15
+    }
+}

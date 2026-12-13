@@ -1,0 +1,201 @@
+{
+  "scene_id": "robotic_surgery_suturing_102",
+  "domain_name": "robotic_surgery_micro_manipulation",
+  "description": "Bimanual humanoid hands operating precision needle driver and forceps through RCM port to suture soft tissue phantom without exceeding Von Mises vessel tear limit.",
+  "gravity": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "robot": {
+    "embodiment_type": "humanoid_surgical",
+    "urdf_path": "assets/urdf/humanoid_bimanual_tactile.urdf",
+    "base_position": [
+      -0.48,
+      0.0,
+      0.0
+    ],
+    "base_yaw": 0.0,
+    "enable_locomotion": false,
+    "enable_bimanual": true,
+    "attached_tools": {
+      "right_hand": "needle_driver",
+      "left_hand": "bipolar_forceps"
+    },
+    "rcm_port_world": [
+      0.22,
+      0.0,
+      1.02
+    ]
+  },
+  "objects": [
+    {
+      "object_id": "soft_tissue_phantom",
+      "category": "biological_soft_tissue",
+      "asset_uri": "simready://medical/vascular_tissue_phantom.usd",
+      "shape": "box",
+      "extents": [
+        0.14,
+        0.14,
+        0.035
+      ],
+      "position": [
+        0.25,
+        0.0,
+        0.86
+      ],
+      "orientation_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": {
+        "kind": "soft_fem_tissue",
+        "mass_kg": 0.32,
+        "mu_static": 0.22,
+        "mu_dynamic": 0.16,
+        "youngs_modulus_pa": 22000.0,
+        "poisson_ratio": 0.46,
+        "damping_alpha": 0.45,
+        "fragility_ceiling_pa": 14000.0,
+        "tear_stress_pa": 15000.0,
+        "hydroelastic_modulus_pa": 22000.0,
+        "viscosity_pa_s": 0.001
+      },
+      "articulation": null,
+      "semantic_state": {
+        "room": "operating_suite",
+        "is_sutured": false,
+        "vessel_intact": true
+      },
+      "is_static": true
+    },
+    {
+      "object_id": "surgical_suture_thread",
+      "category": "suture_filament",
+      "asset_uri": "procedural://medical/nylon_suture_3_0.usd",
+      "shape": "sheet",
+      "extents": [
+        0.12,
+        0.004,
+        0.001
+      ],
+      "position": [
+        0.25,
+        0.02,
+        0.885
+      ],
+      "orientation_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": {
+        "kind": "cloth_shell",
+        "mass_kg": 0.002,
+        "mu_static": 0.264,
+        "mu_dynamic": 0.42,
+        "youngs_modulus_pa": 1500000.0,
+        "poisson_ratio": 0.38,
+        "damping_alpha": 0.25,
+        "fragility_ceiling_pa": 12000.0,
+        "tear_stress_pa": 250000.0,
+        "hydroelastic_modulus_pa": 150000.0,
+        "viscosity_pa_s": 0.001
+      },
+      "articulation": null,
+      "semantic_state": {
+        "room": "operating_suite",
+        "is_knotted": false
+      },
+      "is_static": false
+    },
+    {
+      "object_id": "irrigation_fluid_film",
+      "category": "surgical_irrigation_film",
+      "asset_uri": "procedural://medical/saline_film.usd",
+      "shape": "sheet",
+      "extents": [
+        0.14,
+        0.14,
+        0.001
+      ],
+      "position": [
+        0.25,
+        0.0,
+        0.878
+      ],
+      "orientation_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": {
+        "kind": "fluid_film",
+        "mass_kg": 0.005,
+        "mu_static": 0.15,
+        "mu_dynamic": 0.42,
+        "youngs_modulus_pa": 180000.0,
+        "poisson_ratio": 0.38,
+        "damping_alpha": 0.25,
+        "fragility_ceiling_pa": 25000.0,
+        "tear_stress_pa": null,
+        "hydroelastic_modulus_pa": 150000.0,
+        "viscosity_pa_s": 0.003
+      },
+      "articulation": null,
+      "semantic_state": {
+        "room": "operating_suite",
+        "field_clear": false
+      },
+      "is_static": true
+    }
+  ],
+  "verifier": {
+    "task_family": "surgical_tissue_suturing",
+    "goal_predicates": [],
+    "target_object_id": "soft_tissue_phantom",
+    "goal_position": [
+      0.25,
+      0.0,
+      0.86
+    ],
+    "goal_dof": null,
+    "fragility_ceiling_pa": 12600.0,
+    "max_von_mises_stress_pa": 15000.0,
+    "max_slip_speed_mps": 0.005,
+    "max_rcm_deviation_m": 0.0005,
+    "probing_window_sec": 0.75,
+    "probing_force_ceiling_n": 2.0,
+    "episode_horizon_steps": 80,
+    "control_hz": 100.0,
+    "sim_hz": 500.0
+  },
+  "domain_randomization": {
+    "mass_scale": [
+      0.9,
+      1.1
+    ],
+    "mu_scale": [
+      0.7,
+      1.3
+    ],
+    "stiffness_scale": [
+      0.6,
+      1.5
+    ],
+    "visual_occlusion": 0.15,
+    "lighting_intensity": [
+      0.7,
+      1.3
+    ]
+  },
+  "cosmos_prompt": "Egocentric surgical POV of precision metallic needle driver and bipolar forceps held by humanoid dexterous hands suturing a moist pink silicone vascular tissue phantom under bright shadowless OR LEDs.",
+  "tactile_taxonomy_tags": [
+    "surgical-micro-force",
+    "rcm-constrained",
+    "hyperelastic-tissue",
+    "bimanual-suture"
+  ],
+  "skill_hint_text": "Keep shaft aligned through RCM trocar within 0.5 mm and cap distal tip force below 1.2 N to avoid tissue Von Mises rupture."
+}

@@ -1,0 +1,56 @@
+<mujoco model="kitchen_dishwasher_workflow_101">
+  <option timestep="0.004167" gravity="0.0 0.0 -9.81" integrator="implicitfast" cone="elliptic" impratio="5" />
+  <asset>
+    <material name="elastomer_mat" rgba="0.15 0.16 0.18 1" />
+    <material name="tissue_mat" rgba="0.85 0.45 0.48 1" />
+    <material name="rigid_mat" rgba="0.75 0.65 0.55 1" />
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="4 4 0.1" friction="0.8 0.01 0.001" />
+    <body name="robot_base" pos="-0.5 0.0 0.0">
+      <site name="right_wrist_ft_site" pos="0.18 0.25 1.05" size="0.015" />
+      <site name="left_wrist_ft_site" pos="-0.18 0.25 1.05" size="0.015" />
+    </body>
+    <body name="dishwasher_door" pos="0.48 -0.55 0.42">
+      <joint name="dishwasher_door_door_hinge" type="hinge" axis="0.0 1.0 0.0" range="0.0 1.55" limited="true" damping="0.15" />
+      <geom name="dishwasher_door_geom" mass="6.5" friction="0.55 0.008 0.001" solref="0.01448 1.0" solimp="0.9 0.95 0.002 0.5 2" material="rigid_mat" type="box" size="0.3 0.03 0.36" />
+      <site name="dishwasher_door_touch_site" size="0.3" />
+    </body>
+    <body name="dishwasher_rack" pos="0.48 -0.55 0.36">
+      <joint name="dishwasher_rack_rack_slide" type="slide" axis="-1.0 0.0 0.0" range="0.0 0.45" limited="true" damping="0.15" />
+      <geom name="dishwasher_rack_geom" mass="1.8" friction="0.45 0.008 0.001" solref="0.01448 1.0" solimp="0.9 0.95 0.002 0.5 2" material="rigid_mat" type="box" size="0.26 0.26 0.06" />
+      <site name="dishwasher_rack_touch_site" size="0.26" />
+    </body>
+    <body name="ceramic_dinner_plate" pos="0.25 0.08870650112211079 0.88">
+      <freejoint name="ceramic_dinner_plate_free" />
+      <geom name="ceramic_dinner_plate_geom" mass="0.42" friction="0.28 0.008 0.001" solref="0.01448 1.0" solimp="0.9 0.95 0.002 0.5 2" material="rigid_mat" type="cylinder" size="0.13 0.01" />
+      <site name="ceramic_dinner_plate_touch_site" size="0.065" />
+    </body>
+    <body name="kitchen_sponge" pos="0.2 0.22 0.88">
+      <freejoint name="kitchen_sponge_free" />
+      <geom name="kitchen_sponge_geom" mass="0.06" friction="0.62 0.008 0.001" solref="0.02409 1.0" solimp="0.9 0.95 0.002 0.5 2" material="tissue_mat" type="box" size="0.055 0.035 0.015" />
+      <site name="kitchen_sponge_touch_site" size="0.055" />
+    </body>
+    <body name="counter_soap_film" pos="0.22 0.05 0.86">
+      <geom name="counter_soap_film_geom" mass="0.02" friction="0.22 0.008 0.001" solref="0.01448 1.0" solimp="0.9 0.95 0.002 0.5 2" material="rigid_mat" type="box" size="0.3 0.25 0.001" />
+      <site name="counter_soap_film_touch_site" size="0.3" />
+    </body>
+    <body name="upper_cupboard_door" pos="0.55 0.3 1.48">
+      <joint name="upper_cupboard_door_cupboard_hinge" type="hinge" axis="0.0 0.0 1.0" range="0.0 1.65" limited="true" damping="0.15" />
+      <geom name="upper_cupboard_door_geom" mass="3.1" friction="0.55 0.008 0.001" solref="0.01448 1.0" solimp="0.9 0.95 0.002 0.5 2" material="rigid_mat" type="box" size="0.015 0.225 0.325" />
+      <site name="upper_cupboard_door_touch_site" size="0.015" />
+    </body>
+  </worldbody>
+  <sensor>
+    <force name="right_wrist_force" site="right_wrist_ft_site" />
+    <torque name="right_wrist_torque" site="right_wrist_ft_site" />
+    <force name="left_wrist_force" site="left_wrist_ft_site" />
+    <torque name="left_wrist_torque" site="left_wrist_ft_site" />
+    <touch name="dishwasher_door_touch" site="dishwasher_door_touch_site" />
+    <touch name="dishwasher_rack_touch" site="dishwasher_rack_touch_site" />
+    <touch name="ceramic_dinner_plate_touch" site="ceramic_dinner_plate_touch_site" />
+    <touch name="kitchen_sponge_touch" site="kitchen_sponge_touch_site" />
+    <touch name="counter_soap_film_touch" site="counter_soap_film_touch_site" />
+    <touch name="upper_cupboard_door_touch" site="upper_cupboard_door_touch_site" />
+  </sensor>
+</mujoco>

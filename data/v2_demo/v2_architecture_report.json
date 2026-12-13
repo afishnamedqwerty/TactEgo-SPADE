@@ -1,0 +1,78 @@
+{
+  "domains": [
+    {
+      "domain_key": "living_room_garbage",
+      "scene_id": "living_room_garbage_100",
+      "compiled_artifacts": {
+        "openusd": "data/v2_demo/compiled_scenes/living_room_garbage/living_room_garbage_100.usda",
+        "mjcf": "data/v2_demo/compiled_scenes/living_room_garbage/living_room_garbage_100.mjcf.xml",
+        "drake_sdf": "data/v2_demo/compiled_scenes/living_room_garbage/living_room_garbage_100.drake.sdf",
+        "scene_ir": "data/v2_demo/compiled_scenes/living_room_garbage/living_room_garbage_100.ir.json"
+      },
+      "sim2sim_passed": true,
+      "sim2sim_pos_diff_m": 0.0,
+      "sim2sim_force_rel_diff": 0.0,
+      "drake_pressure_emd": 0.0028922463863527634,
+      "long_horizon_steps_completed": 3,
+      "mean_amp_style_reward": 0.8816816012064616,
+      "cbf_interventions": 1,
+      "vla_wam_loss_start": 0.48071354627609253,
+      "vla_wam_loss_end": 0.23864781856536865
+    },
+    {
+      "domain_key": "kitchen_dishwasher",
+      "scene_id": "kitchen_dishwasher_workflow_101",
+      "compiled_artifacts": {
+        "openusd": "data/v2_demo/compiled_scenes/kitchen_dishwasher/kitchen_dishwasher_workflow_101.usda",
+        "mjcf": "data/v2_demo/compiled_scenes/kitchen_dishwasher/kitchen_dishwasher_workflow_101.mjcf.xml",
+        "drake_sdf": "data/v2_demo/compiled_scenes/kitchen_dishwasher/kitchen_dishwasher_workflow_101.drake.sdf",
+        "scene_ir": "data/v2_demo/compiled_scenes/kitchen_dishwasher/kitchen_dishwasher_workflow_101.ir.json"
+      },
+      "sim2sim_passed": true,
+      "sim2sim_pos_diff_m": 7.063183875288814e-05,
+      "sim2sim_force_rel_diff": 0.0,
+      "drake_pressure_emd": 0.0028922463863521636,
+      "long_horizon_steps_completed": 4,
+      "mean_amp_style_reward": 0.9001293927431107,
+      "cbf_interventions": 2,
+      "vla_wam_loss_start": 0.5973260402679443,
+      "vla_wam_loss_end": 0.30375993251800537
+    },
+    {
+      "domain_key": "robotic_surgery",
+      "scene_id": "robotic_surgery_suturing_102",
+      "compiled_artifacts": {
+        "openusd": "data/v2_demo/compiled_scenes/robotic_surgery/robotic_surgery_suturing_102.usda",
+        "mjcf": "data/v2_demo/compiled_scenes/robotic_surgery/robotic_surgery_suturing_102.mjcf.xml",
+        "drake_sdf": "data/v2_demo/compiled_scenes/robotic_surgery/robotic_surgery_suturing_102.drake.sdf",
+        "scene_ir": "data/v2_demo/compiled_scenes/robotic_surgery/robotic_surgery_suturing_102.ir.json"
+      },
+      "sim2sim_passed": true,
+      "sim2sim_pos_diff_m": 0.0,
+      "sim2sim_force_rel_diff": 0.0,
+      "drake_pressure_emd": 0.0028922463863527634,
+      "long_horizon_steps_completed": 2,
+      "mean_amp_style_reward": 0.8865992426872253,
+      "cbf_interventions": 2,
+      "vla_wam_loss_start": 0.5107380151748657,
+      "vla_wam_loss_end": 0.33526578545570374
+    }
+  ],
+  "whole_body_zmp_balanced": true,
+  "bimanual_wrench_err_n": 0.04252864722237485,
+  "surgical_rcm_dev_mm": 0.0,
+  "surgical_tissue_safe": true,
+  "real2sim_fitted_mu": 0.3100000120564281,
+  "real2sim_fitted_youngs_pa": 211479.5047872339,
+  "memory_dossiers_total": 1,
+  "perception_registry": {
+    "video_decoder": "numpy_array_fallback",
+    "hamer": "surrogate_ready",
+    "grounded_sam2": "surrogate_ready",
+    "droid_slam": "surrogate_ready",
+    "sam3d_trellis": "surrogate_ready",
+    "foundationpose": "surrogate_ready",
+    "egophi": "surrogate_ready",
+    "pressureformer": "surrogate_ready"
+  }
+}

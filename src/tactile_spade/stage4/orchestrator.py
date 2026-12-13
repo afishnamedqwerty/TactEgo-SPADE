@@ -94,8 +94,8 @@ class TactileSPADEOrchestrator:
         ).to(self.device)
 
         self.hint_opt = torch.optim.Adam(self.pi_hint.parameters(), lr=1e-3)
-        self.fast_student_opt = torch.optim.Adam(self.pi_student_fast.parameters(), lr=3.0e-3)
-        self.student_opt = torch.optim.Adam(self.pi_student.parameters(), lr=2.5e-3)
+        self.fast_student_opt = torch.optim.Adam(self.pi_student_fast.parameters(), lr=2.0e-3)
+        self.student_opt = torch.optim.Adam(self.pi_student.parameters(), lr=1.5e-3)
         self.designer = TactileEnvironmentDesigner(cfg, device=str(self.device))
         self.memory = EnvironmentMemory()
 
@@ -253,16 +253,63 @@ class TactileSPADEOrchestrator:
             obs, hint = next_obs, next_hint
         return float(np.mean(losses)) if losses else 0.0
 
+    @staticmethod
+    def _sample_from_pool(
+        pool: List[ReplayTransitionBatch],
+        count: int,
+        rng: np.random.Generator,
+        device: torch.device,
+    ) -> ReplayTransitionBatch:
+        """Sample a balanced mini-batch across ALL environments inside a buffer pool (prevents single-env oscillation)."""
+        per_buf = max(1, count // max(len(pool), 1))
+        vs, ps, ts, acts, lats, qns = [], [], [], [], [], []
+        gq, gp, gcm, gcp, gcf, gw, gs = [], [], [], [], [], [], []
+        for buf in pool:
+            n = buf.obs_visual.shape[0]
+            k = min(per_buf, n)
+            idx = torch.randint(0, n, (k,), device=device)
+            vs.append(buf.obs_visual[idx])
+            ps.append(buf.obs_proprio[idx])
+            ts.append(buf.obs_tactile[idx])
+            acts.append(buf.target_action[idx])
+            lats.append(buf.teacher_latent[idx])
+            qns.append(buf.q_next_gt[idx])
+            gq.append(buf.gt.robot_q[idx])
+            gp.append(buf.gt.pressure_map[idx])
+            gcm.append(buf.gt.contact_mask[idx])
+            gcp.append(buf.gt.contact_points_3d[idx])
+            gcf.append(buf.gt.contact_forces_3d[idx])
+            gw.append(buf.gt.object_wrench_6d[idx])
+            gs.append(buf.gt.slip_velocity[idx])
+        return ReplayTransitionBatch(
+            obs_visual=torch.cat(vs, dim=0),
+            obs_proprio=torch.cat(ps, dim=0),
+            obs_tactile=torch.cat(ts, dim=0),
+            target_action=torch.cat(acts, dim=0),
+            teacher_latent=torch.cat(lats, dim=0),
+            q_next_gt=torch.cat(qns, dim=0),
+            gt=TactileGroundTruth(
+                robot_q=torch.cat(gq, dim=0),
+                pressure_map=torch.cat(gp, dim=0),
+                contact_mask=torch.cat(gcm, dim=0),
+                contact_points_3d=torch.cat(gcp, dim=0),
+                contact_forces_3d=torch.cat(gcf, dim=0),
+                object_wrench_6d=torch.cat(gw, dim=0),
+                slip_velocity=torch.cat(gs, dim=0),
+            ),
+            is_frontier=True,
+        )
+
     def _train_student_policy_on_pool(
         self,
         policy: TactileStudentPolicy,
         optimizer: torch.optim.Optimizer,
         grad_steps: int = 24,
-        mini_batch: int = 128,
+        mini_batch: int = 160,
         use_cosmos_rgb: bool = False,
     ) -> float:
-        """Train student policy on 70% frontier / 30% historical replay with asymmetric latent alignment
-        and optional photorealistic Cosmos-Transfer2.5 RGB conditioning from D_vis."""
+        """Train student policy on true mixed mini-batches (70% frontier + 30% historical replay in every step)
+        with asymmetric latent alignment and optional photorealistic Cosmos-Transfer2.5 RGB conditioning."""
         if not self._frontier_buffer and not self._historical_buffer:
             return 0.0
 
@@ -272,46 +319,53 @@ class TactileSPADEOrchestrator:
         vis_buf = self.stage3.visuomotor_buffer if use_cosmos_rgb else []
 
         for _ in range(grad_steps):
-            use_frontier = (
-                bool(self._frontier_buffer)
-                and (not self._historical_buffer or rng.random() < frontier_ratio)
-            )
-            pool = self._frontier_buffer if use_frontier else self._historical_buffer
-            buf = pool[int(rng.integers(0, len(pool)))]
-            N = buf.obs_visual.shape[0]
-            bsz = min(mini_batch, N)
-            idx = torch.randint(0, N, (bsz,), device=self.device)
+            parts: List[ReplayTransitionBatch] = []
+            if self._frontier_buffer and self._historical_buffer:
+                n_front = max(16, int(round(mini_batch * frontier_ratio)))
+                n_hist = max(16, mini_batch - n_front)
+                parts.append(self._sample_from_pool(self._frontier_buffer, n_front, rng, self.device))
+                parts.append(self._sample_from_pool(self._historical_buffer, n_hist, rng, self.device))
+            elif self._frontier_buffer:
+                parts.append(self._sample_from_pool(self._frontier_buffer, mini_batch, rng, self.device))
+            else:
+                parts.append(self._sample_from_pool(self._historical_buffer, mini_batch, rng, self.device))
 
+            obs_visual = torch.cat([p.obs_visual for p in parts], dim=0)
+            obs_proprio = torch.cat([p.obs_proprio for p in parts], dim=0)
+            obs_tactile = torch.cat([p.obs_tactile for p in parts], dim=0)
+            target_action = torch.cat([p.target_action for p in parts], dim=0)
+            teacher_latent = torch.cat([p.teacher_latent for p in parts], dim=0)
+            q_next_gt = torch.cat([p.q_next_gt for p in parts], dim=0)
+            gt_mb = TactileGroundTruth(
+                robot_q=torch.cat([p.gt.robot_q for p in parts], dim=0),
+                pressure_map=torch.cat([p.gt.pressure_map for p in parts], dim=0),
+                contact_mask=torch.cat([p.gt.contact_mask for p in parts], dim=0),
+                contact_points_3d=torch.cat([p.gt.contact_points_3d for p in parts], dim=0),
+                contact_forces_3d=torch.cat([p.gt.contact_forces_3d for p in parts], dim=0),
+                object_wrench_6d=torch.cat([p.gt.object_wrench_6d for p in parts], dim=0),
+                slip_velocity=torch.cat([p.gt.slip_velocity for p in parts], dim=0),
+            )
+            bsz = obs_visual.shape[0]
             obs_mb: Dict[str, torch.Tensor] = {
-                "visual_feat": buf.obs_visual[idx],
-                "proprio": buf.obs_proprio[idx],
-                "tactile_pressure": buf.obs_tactile[idx],
+                "visual_feat": obs_visual,
+                "proprio": obs_proprio,
+                "tactile_pressure": obs_tactile,
             }
             if vis_buf:
-                # Sample photorealistic Cosmos RGB frames from D_vis to train the Conv2D visual encoder
                 clip, _ = vis_buf[int(rng.integers(0, len(vis_buf)))]
                 f_idx = rng.integers(0, clip.T, size=bsz)
-                rgb_np = clip.photoreal_rgb[f_idx]  # (B, H, W, 3)
+                rgb_np = clip.photoreal_rgb[f_idx]
                 obs_mb["rgb_image"] = (
                     torch.from_numpy(rgb_np).permute(0, 3, 1, 2).to(self.device, dtype=torch.float32) / 255.0
                 )
 
-            gt_mb = TactileGroundTruth(
-                robot_q=buf.gt.robot_q[idx],
-                pressure_map=buf.gt.pressure_map[idx],
-                contact_mask=buf.gt.contact_mask[idx],
-                contact_points_3d=buf.gt.contact_points_3d[idx],
-                contact_forces_3d=buf.gt.contact_forces_3d[idx],
-                object_wrench_6d=buf.gt.object_wrench_6d[idx],
-                slip_velocity=buf.gt.slip_velocity[idx],
-            )
             loss, _ = policy.compute_multitask_loss(
                 obs=obs_mb,
-                target_action=buf.target_action[idx],
+                target_action=target_action,
                 gt=gt_mb,
-                q_next_gt=buf.q_next_gt[idx],
+                q_next_gt=q_next_gt,
                 weights=self.cfg.stage4.student_loss_weights,
-                teacher_latent=buf.teacher_latent[idx],
+                teacher_latent=teacher_latent,
             )
             optimizer.zero_grad()
             loss.backward()
@@ -489,17 +543,27 @@ class TactileSPADEOrchestrator:
         student_grad_steps: int = 28,
         cosmos_clips_per_iter: int = 2,
     ) -> List[SPADEIterationReport]:
-        reports = []
+        reports: List[SPADEIterationReport] = []
+        best_score = -1.0
+        best_student_state: Optional[Dict[str, torch.Tensor]] = None
+
         for k in range(1, num_iterations + 1):
-            reports.append(
-                self.run_iteration(
-                    iteration=k,
-                    group_size=group_size,
-                    admit_top_b=admit_top_b,
-                    num_eval_envs=num_eval_envs,
-                    eval_horizon=eval_horizon,
-                    student_grad_steps=student_grad_steps,
-                    cosmos_clips_per_iter=cosmos_clips_per_iter,
-                )
+            rep = self.run_iteration(
+                iteration=k,
+                group_size=group_size,
+                admit_top_b=admit_top_b,
+                num_eval_envs=num_eval_envs,
+                eval_horizon=eval_horizon,
+                student_grad_steps=student_grad_steps,
+                cosmos_clips_per_iter=cosmos_clips_per_iter,
             )
+            reports.append(rep)
+            # Retain peak held-out checkpoint (success - force MAE tie-breaker) for deployment
+            score = rep.mean_benchmark_success - 0.1 * rep.mean_benchmark_force_mae
+            if score >= best_score:
+                best_score = score
+                best_student_state = {key: val.detach().clone() for key, val in self.pi_student.state_dict().items()}
+
+        if best_student_state is not None:
+            self.pi_student.load_state_dict(best_student_state)
         return reports

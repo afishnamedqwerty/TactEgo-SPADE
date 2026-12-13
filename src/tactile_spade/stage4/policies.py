@@ -56,7 +56,9 @@ class DenseTactilePredictionHeads(nn.Module):
         pred_q_next = q_cur + 0.1 * torch.tanh(self.q_head(h))
         pred_pressure = F.softplus(self.pressure_head(h)) * 1000.0
         pred_c_logits = self.contact_logit_head(h)
-        pred_c_pts = self.contact_pts_head(h).view(B, self.max_contacts, 3) * 0.25
+        pred_c_pts = self.contact_pts_head(h).view(B, self.max_contacts, 3) * 0.35 + torch.tensor(
+            [0.0, 0.0, 0.18], device=h.device, dtype=h.dtype
+        )
         pred_f_mag = F.softplus(self.force_mag_head(h))
         raw_dir = self.force_dir_head(h).view(B, self.max_contacts, 3)
         pred_f_dir = F.normalize(raw_dir, dim=-1, eps=1e-6)
@@ -84,8 +86,8 @@ class PrivilegedHintedPolicy(nn.Module):
         self.num_taxels = num_taxels
         self.max_contacts = max_contacts
 
-        # Input: proprio(3*N_q) + obj_state_priv(10) + physics_params(8) + ref_wrench(6) + gt_pressure_summary(16)
-        in_dim = 3 * num_dof + 10 + 8 + 6 + 16
+        # Input: proprio(3*N_q) + obj_state_priv(11) + physics_params(8) + ref_wrench(6) + gt_pressure_summary(16)
+        in_dim = 3 * num_dof + 11 + 8 + 6 + 16
         self.encoder = nn.Sequential(
             nn.Linear(in_dim, hidden_dim),
             nn.LayerNorm(hidden_dim),
@@ -118,6 +120,7 @@ class PrivilegedHintedPolicy(nn.Module):
         obj_pos = obs["obj_state_priv"][:, 0:3]
         goal_pos = obs["obj_state_priv"][:, 6:9]
         obj_dof = obs["obj_state_priv"][:, 9]
+        is_art = obs["obj_state_priv"][:, 10]
 
         mass = hint.physics_params[:, 0]
         mu_s = hint.physics_params[:, 4]
@@ -125,7 +128,7 @@ class PrivilegedHintedPolicy(nn.Module):
         p_frag = hint.physics_params[:, 7]
 
         # Compute exact safe pinch normal force: strictly above Coulomb lift requirement, strictly below fragility!
-        min_safe_fn = (mass * 9.81 * 1.10) / torch.clamp(mu_s, min=0.15)
+        min_safe_fn = (mass * 9.81 * 1.15) / torch.clamp(mu_s, min=0.15)
         max_safe_fn = (p_frag * 0.82) * 0.0012 * 4.0  # 82% fragility safety margin across 4 fingertip pads
         target_fn = torch.minimum(torch.maximum(min_safe_fn, torch.full_like(min_safe_fn, 2.5)), max_safe_fn)
 
@@ -138,9 +141,9 @@ class PrivilegedHintedPolicy(nn.Module):
 
         # Move wrist toward goal once grip satisfies friction margin
         pos_err = goal_pos - obj_pos
-        act[:, 0:3] = torch.clamp(pos_err * 10.0, -0.95, 0.95)
-        # Rotate wrist_rz for articulated detent tasks
-        act[:, 5] = torch.clamp((0.75 - obj_dof) * 3.5, -0.9, 0.9)
+        act[:, 0:3] = torch.clamp(pos_err * 10.0, -0.95, 0.95) * (1.0 - is_art).unsqueeze(-1)
+        # Rotate wrist_rz ONLY for articulated detent tasks (zero spurious twist on cups/bottles!)
+        act[:, 5] = torch.clamp((0.75 - obj_dof) * 3.5, -0.9, 0.9) * is_art
         act[:, self.num_dof] = 0.85  # crisp high-authority compliance stiffness
         return act
 
@@ -303,16 +306,23 @@ class TactileStudentPolicy(nn.Module):
         loss_p = F.huber_loss(pp / 10000.0, gt.pressure_map / 10000.0, delta=1.0)
 
         loss_c_bce = F.binary_cross_entropy_with_logits(pcl, gt.contact_mask.float())
+        active = gt.contact_mask.float()
+        active_denom = torch.clamp(active.sum(), min=1.0)
+        # Active-slot 3D contact localization + Chamfer Distance
+        loss_c_pts = (torch.abs(pcp - gt.contact_points_3d).mean(dim=-1) * active).sum() / active_denom
         loss_c_cd = chamfer_distance_torch(pcp, gt.contact_points_3d, gt.contact_mask).mean()
-        loss_c = loss_c_bce + 10.0 * loss_c_cd
+        loss_c = loss_c_bce + 10.0 * loss_c_cd + 5.0 * loss_c_pts
 
-        # EgoPHI-upgraded decomposed 3D force loss (normal + shear magnitude Huber + direction cosine)
+        # EgoPHI-upgraded decomposed 3D force loss (active-contact gated magnitude Huber + direction cosine)
         gt_f_mag = torch.linalg.norm(gt.contact_forces_3d, dim=-1)  # (B, K)
         gt_f_dir = F.normalize(gt.contact_forces_3d, dim=-1, eps=1e-6)
-        active = gt.contact_mask.float()
-        loss_f_mag = F.huber_loss(pfm, gt_f_mag, delta=1.0)
+        inactive = 1.0 - active
+        mag_err_elem = F.huber_loss(pfm, gt_f_mag, delta=0.5, reduction="none")
+        loss_f_mag_active = (mag_err_elem * active).sum() / active_denom
+        loss_f_mag_inactive = (mag_err_elem * inactive).sum() / torch.clamp(inactive.sum(), min=1.0)
+        loss_f_mag = 2.5 * loss_f_mag_active + 0.15 * loss_f_mag_inactive
         cos_sim = (pfd * gt_f_dir).sum(dim=-1)
-        loss_f_dir = ((1.0 - cos_sim) * active).sum() / torch.clamp(active.sum(), min=1.0)
+        loss_f_dir = ((1.0 - cos_sim) * active).sum() / active_denom
         loss_f = loss_f_mag + loss_f_dir
 
         # 3. Asymmetric latent feature alignment against privileged teacher latent (Section 6.1)
@@ -323,11 +333,11 @@ class TactileStudentPolicy(nn.Module):
         )
 
         total = (
-            loss_action
+            3.0 * loss_action
             + weights.lambda_q * loss_q
             + weights.lambda_p * loss_p
-            + weights.lambda_c * loss_c
-            + weights.lambda_f * loss_f
+            + 0.45 * weights.lambda_c * loss_c
+            + 0.65 * weights.lambda_f * loss_f
             + lambda_latent * loss_lat
         )
         logs = {

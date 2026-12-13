@@ -1,0 +1,354 @@
+{
+  "scene_id": "kitchen_dishwasher_workflow_101",
+  "domain_name": "kitchen_dishwasher_and_counter",
+  "description": "Load dirty fragile plates into articulated dishwasher, wipe wet counter film with sponge, unload clean plates into upper cupboard.",
+  "gravity": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "robot": {
+    "embodiment_type": "humanoid_bimanual",
+    "urdf_path": "assets/urdf/humanoid_bimanual_tactile.urdf",
+    "base_position": [
+      -0.5,
+      0.0,
+      0.0
+    ],
+    "base_yaw": 0.0,
+    "enable_locomotion": true,
+    "enable_bimanual": true,
+    "attached_tools": {},
+    "rcm_port_world": null
+  },
+  "objects": [
+    {
+      "object_id": "dishwasher_door",
+      "category": "articulated_appliance_door",
+      "asset_uri": "simready://kitchen/dishwasher_unit.urdf",
+      "shape": "box",
+      "extents": [
+        0.6,
+        0.06,
+        0.72
+      ],
+      "position": [
+        0.48,
+        -0.55,
+        0.42
+      ],
+      "orientation_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": {
+        "kind": "articulated",
+        "mass_kg": 6.5,
+        "mu_static": 0.55,
+        "mu_dynamic": 0.42,
+        "youngs_modulus_pa": 180000.0,
+        "poisson_ratio": 0.38,
+        "damping_alpha": 0.25,
+        "fragility_ceiling_pa": 25000.0,
+        "tear_stress_pa": null,
+        "hydroelastic_modulus_pa": 150000.0,
+        "viscosity_pa_s": 0.001
+      },
+      "articulation": {
+        "name": "door_hinge",
+        "joint_type": "revolute",
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lower": 0.0,
+        "upper": 1.55,
+        "damping": 0.15,
+        "detent_torque_nm": 0.45,
+        "initial_q": 0.0
+      },
+      "semantic_state": {
+        "room": "kitchen",
+        "is_open": false,
+        "cycle_done": false
+      },
+      "is_static": false
+    },
+    {
+      "object_id": "dishwasher_rack",
+      "category": "sliding_wire_rack",
+      "asset_uri": "simready://kitchen/dishwasher_rack.urdf",
+      "shape": "box",
+      "extents": [
+        0.52,
+        0.52,
+        0.12
+      ],
+      "position": [
+        0.48,
+        -0.55,
+        0.36
+      ],
+      "orientation_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": {
+        "kind": "articulated",
+        "mass_kg": 1.8,
+        "mu_static": 0.45,
+        "mu_dynamic": 0.42,
+        "youngs_modulus_pa": 180000.0,
+        "poisson_ratio": 0.38,
+        "damping_alpha": 0.25,
+        "fragility_ceiling_pa": 25000.0,
+        "tear_stress_pa": null,
+        "hydroelastic_modulus_pa": 150000.0,
+        "viscosity_pa_s": 0.001
+      },
+      "articulation": {
+        "name": "rack_slide",
+        "joint_type": "prismatic",
+        "axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "lower": 0.0,
+        "upper": 0.45,
+        "damping": 0.15,
+        "detent_torque_nm": 0.1,
+        "initial_q": 0.0
+      },
+      "semantic_state": {
+        "room": "kitchen",
+        "is_extended": false
+      },
+      "is_static": false
+    },
+    {
+      "object_id": "ceramic_dinner_plate",
+      "category": "fragile_ceramic_plate",
+      "asset_uri": "simready://kitchen/ceramic_plate_26cm.usd",
+      "shape": "cylinder",
+      "extents": [
+        0.13,
+        0.13,
+        0.02
+      ],
+      "position": [
+        0.25,
+        0.08870650112211079,
+        0.88
+      ],
+      "orientation_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": {
+        "kind": "rigid",
+        "mass_kg": 0.42,
+        "mu_static": 0.28,
+        "mu_dynamic": 0.22,
+        "youngs_modulus_pa": 180000.0,
+        "poisson_ratio": 0.38,
+        "damping_alpha": 0.25,
+        "fragility_ceiling_pa": 16000.0,
+        "tear_stress_pa": null,
+        "hydroelastic_modulus_pa": 150000.0,
+        "viscosity_pa_s": 0.001
+      },
+      "articulation": null,
+      "semantic_state": {
+        "room": "kitchen",
+        "is_clean": false,
+        "location": "counter"
+      },
+      "is_static": false
+    },
+    {
+      "object_id": "kitchen_sponge",
+      "category": "compliant_sponge",
+      "asset_uri": "procedural://soft/cellulose_sponge.usd",
+      "shape": "box",
+      "extents": [
+        0.11,
+        0.07,
+        0.03
+      ],
+      "position": [
+        0.2,
+        0.22,
+        0.88
+      ],
+      "orientation_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": {
+        "kind": "soft_fem_tissue",
+        "mass_kg": 0.06,
+        "mu_static": 0.62,
+        "mu_dynamic": 0.42,
+        "youngs_modulus_pa": 42000.0,
+        "poisson_ratio": 0.38,
+        "damping_alpha": 0.25,
+        "fragility_ceiling_pa": 28000.0,
+        "tear_stress_pa": null,
+        "hydroelastic_modulus_pa": 150000.0,
+        "viscosity_pa_s": 0.001
+      },
+      "articulation": null,
+      "semantic_state": {
+        "room": "kitchen",
+        "is_wet": true
+      },
+      "is_static": false
+    },
+    {
+      "object_id": "counter_soap_film",
+      "category": "viscous_surface_film",
+      "asset_uri": "procedural://fluid/counter_soap_film.usd",
+      "shape": "sheet",
+      "extents": [
+        0.6,
+        0.5,
+        0.002
+      ],
+      "position": [
+        0.22,
+        0.05,
+        0.86
+      ],
+      "orientation_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": {
+        "kind": "fluid_film",
+        "mass_kg": 0.02,
+        "mu_static": 0.22,
+        "mu_dynamic": 0.42,
+        "youngs_modulus_pa": 180000.0,
+        "poisson_ratio": 0.38,
+        "damping_alpha": 0.25,
+        "fragility_ceiling_pa": 25000.0,
+        "tear_stress_pa": null,
+        "hydroelastic_modulus_pa": 150000.0,
+        "viscosity_pa_s": 0.008
+      },
+      "articulation": null,
+      "semantic_state": {
+        "room": "kitchen",
+        "is_clean": false
+      },
+      "is_static": true
+    },
+    {
+      "object_id": "upper_cupboard_door",
+      "category": "articulated_cupboard",
+      "asset_uri": "simready://kitchen/upper_cupboard.urdf",
+      "shape": "box",
+      "extents": [
+        0.03,
+        0.45,
+        0.65
+      ],
+      "position": [
+        0.55,
+        0.3,
+        1.48
+      ],
+      "orientation_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": {
+        "kind": "articulated",
+        "mass_kg": 3.1,
+        "mu_static": 0.55,
+        "mu_dynamic": 0.42,
+        "youngs_modulus_pa": 180000.0,
+        "poisson_ratio": 0.38,
+        "damping_alpha": 0.25,
+        "fragility_ceiling_pa": 25000.0,
+        "tear_stress_pa": null,
+        "hydroelastic_modulus_pa": 150000.0,
+        "viscosity_pa_s": 0.001
+      },
+      "articulation": {
+        "name": "cupboard_hinge",
+        "joint_type": "revolute",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower": 0.0,
+        "upper": 1.65,
+        "damping": 0.15,
+        "detent_torque_nm": 0.15,
+        "initial_q": 0.0
+      },
+      "semantic_state": {
+        "room": "kitchen",
+        "is_open": false
+      },
+      "is_static": false
+    }
+  ],
+  "verifier": {
+    "task_family": "wet_counter_wipe_and_plate_load",
+    "goal_predicates": [],
+    "target_object_id": "kitchen_sponge",
+    "goal_position": [
+      0.28,
+      -0.05,
+      0.88
+    ],
+    "goal_dof": null,
+    "fragility_ceiling_pa": 16000.0,
+    "max_von_mises_stress_pa": null,
+    "max_slip_speed_mps": 0.02,
+    "max_rcm_deviation_m": null,
+    "probing_window_sec": 0.75,
+    "probing_force_ceiling_n": 2.0,
+    "episode_horizon_steps": 60,
+    "control_hz": 30.0,
+    "sim_hz": 240.0
+  },
+  "domain_randomization": {
+    "mass_scale": [
+      0.8,
+      1.2
+    ],
+    "mu_scale": [
+      0.8,
+      1.2
+    ],
+    "stiffness_scale": [
+      0.6,
+      1.6
+    ],
+    "visual_occlusion": 0.15,
+    "lighting_intensity": [
+      0.7,
+      1.3
+    ]
+  },
+  "cosmos_prompt": "Egocentric POV from a humanoid robot in a residential kitchen wiping soapy water off a granite countertop with a yellow sponge next to an open stainless-steel dishwasher and ceramic plates.",
+  "tactile_taxonomy_tags": [
+    "surface-wiping",
+    "wet-low-mu",
+    "fragile-ceramic",
+    "articulated-appliance"
+  ],
+  "skill_hint_text": "Maintain steady 4-8 kPa normal wiping pressure while sweeping sponge smoothly across soapy film."
+}

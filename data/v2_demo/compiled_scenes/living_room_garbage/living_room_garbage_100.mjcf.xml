@@ -1,0 +1,45 @@
+<mujoco model="living_room_garbage_100">
+  <option timestep="0.004167" gravity="0.0 0.0 -9.81" integrator="implicitfast" cone="elliptic" impratio="5" />
+  <asset>
+    <material name="elastomer_mat" rgba="0.15 0.16 0.18 1" />
+    <material name="tissue_mat" rgba="0.85 0.45 0.48 1" />
+    <material name="rigid_mat" rgba="0.75 0.65 0.55 1" />
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="4 4 0.1" friction="0.8 0.01 0.001" />
+    <body name="robot_base" pos="-0.55 0.0 0.0">
+      <site name="right_wrist_ft_site" pos="0.18 0.25 1.05" size="0.015" />
+      <site name="left_wrist_ft_site" pos="-0.18 0.25 1.05" size="0.015" />
+    </body>
+    <body name="trash_bin_lid" pos="0.5035970608803214 -0.35 0.31">
+      <joint name="trash_bin_lid_lid_hinge" type="hinge" axis="0.0 1.0 0.0" range="0.0 1.45" limited="true" damping="0.15" />
+      <geom name="trash_bin_lid_geom" mass="2.2" friction="0.55 0.008 0.001" solref="0.01448 1.0" solimp="0.9 0.95 0.002 0.5 2" material="rigid_mat" type="box" size="0.17 0.14 0.31" />
+      <site name="trash_bin_lid_touch_site" size="0.17" />
+    </body>
+    <body name="garbage_bag" pos="0.5035970608803214 -0.35 0.58">
+      <freejoint name="garbage_bag_free" />
+      <geom name="garbage_bag_geom" mass="1.6" friction="0.38 0.008 0.001" solref="0.01240 1.0" solimp="0.9 0.95 0.002 0.5 2" material="rigid_mat" type="box" size="0.16 0.16 0.001" />
+      <site name="garbage_bag_touch_site" size="0.16" />
+    </body>
+    <body name="sofa_cushion" pos="1.1 0.65 0.45">
+      <freejoint name="sofa_cushion_free" />
+      <geom name="sofa_cushion_geom" mass="0.85" friction="0.72 0.008 0.001" solref="0.02568 1.0" solimp="0.9 0.95 0.002 0.5 2" material="tissue_mat" type="box" size="0.21 0.21 0.07" />
+      <site name="sofa_cushion_touch_site" size="0.21" />
+    </body>
+    <body name="coffee_mug_clutter" pos="0.15 0.25 0.48">
+      <freejoint name="coffee_mug_clutter_free" />
+      <geom name="coffee_mug_clutter_geom" mass="0.28" friction="0.42 0.008 0.001" solref="0.01448 1.0" solimp="0.9 0.95 0.002 0.5 2" material="rigid_mat" type="cylinder" size="0.042 0.0475" />
+      <site name="coffee_mug_clutter_touch_site" size="0.021" />
+    </body>
+  </worldbody>
+  <sensor>
+    <force name="right_wrist_force" site="right_wrist_ft_site" />
+    <torque name="right_wrist_torque" site="right_wrist_ft_site" />
+    <force name="left_wrist_force" site="left_wrist_ft_site" />
+    <torque name="left_wrist_torque" site="left_wrist_ft_site" />
+    <touch name="trash_bin_lid_touch" site="trash_bin_lid_touch_site" />
+    <touch name="garbage_bag_touch" site="garbage_bag_touch_site" />
+    <touch name="sofa_cushion_touch" site="sofa_cushion_touch_site" />
+    <touch name="coffee_mug_clutter_touch" site="coffee_mug_clutter_touch_site" />
+  </sensor>
+</mujoco>

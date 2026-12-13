@@ -1,0 +1,99 @@
+#usda 1.0
+(
+    doc = "Tactile-SPADE v2.0 SceneTaskIR: living_room_garbage_100 (living_room_cleanup_and_garbage)"
+    defaultPrim = "World"
+    metersPerUnit = 1.0
+    upAxis = "Z"
+    customLayerData = {
+        string irHash = "cc008629f6d19786522b5153cf81062d0aa61d6271a229b69449f849652bf379"
+        string domainName = "living_room_cleanup_and_garbage"
+        double simHz = 240.0
+    }
+)
+
+def Xform "World" {
+    def PhysicsScene "PhysicsScene" {
+        vector3f physics:gravityDirection = (0.0, 0.0, -9.81)
+        float physics:gravityMagnitude = 1.0
+        string newton:solver = "XPBD_Featherstone_MPM"
+        double newton:timeStepsPerSecond = 240.0
+    }
+
+    def Xform "Robot" (
+        customData = { string urdfPath = "assets/urdf/humanoid_bimanual_tactile.urdf"; string embodiment = "humanoid_bimanual" }
+    ) {
+        double3 xformOp:translate = (-0.55, 0.0, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        bool spade:enableLocomotion = true
+        bool spade:enableBimanual = true
+    }
+
+    def Cube "trash_bin_lid" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMaterialAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    ) {
+        double3 xformOp:translate = (0.5035970608803214, -0.35, 0.31)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        double size = 1.0
+        float3 xformOp:scale = (0.34, 0.28, 0.62)
+        float physics:mass = 2.2
+        float physics:staticFriction = 0.55
+        float physics:dynamicFriction = 0.42
+        float newton:youngsModulus = 180000.0
+        float newton:poissonsRatio = 0.38
+        float newton:damping = 0.25
+        float spade:fragilityCeilingPa = 25000.0
+        string spade:articulationJoint = "lid_hinge"
+        string spade:articulationType = "revolute"
+        float2 spade:articulationLimits = (0.0, 1.45)
+        float spade:detentTorqueNm = 0.18
+    }
+
+    def Cube "garbage_bag" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMaterialAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxParticleClothAPI", "NewtonClothShellAPI"]
+    ) {
+        double3 xformOp:translate = (0.5035970608803214, -0.35, 0.58)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        double size = 1.0
+        float3 xformOp:scale = (0.32, 0.32, 0.002)
+        float physics:mass = 1.6
+        float physics:staticFriction = 0.38
+        float physics:dynamicFriction = 0.42
+        float newton:youngsModulus = 280000.0
+        float newton:poissonsRatio = 0.38
+        float newton:damping = 0.25
+        float spade:fragilityCeilingPa = 35000.0
+        float spade:tearStressPa = 52000.0
+    }
+
+    def Cube "sofa_cushion" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMaterialAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxDeformableBodyAPI", "NewtonSoftBodyAPI"]
+    ) {
+        double3 xformOp:translate = (1.1, 0.65, 0.45)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        double size = 1.0
+        float3 xformOp:scale = (0.42, 0.42, 0.14)
+        float physics:mass = 0.85
+        float physics:staticFriction = 0.72
+        float physics:dynamicFriction = 0.42
+        float newton:youngsModulus = 35000.0
+        float newton:poissonsRatio = 0.35
+        float newton:damping = 0.25
+        float spade:fragilityCeilingPa = 24000.0
+    }
+
+    def Cylinder "coffee_mug_clutter" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMaterialAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    ) {
+        double3 xformOp:translate = (0.15, 0.25, 0.48)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        double radius = 0.042
+        double height = 0.095
+        float physics:mass = 0.28
+        float physics:staticFriction = 0.42
+        float physics:dynamicFriction = 0.42
+        float newton:youngsModulus = 180000.0
+        float newton:poissonsRatio = 0.38
+        float newton:damping = 0.25
+        float spade:fragilityCeilingPa = 18000.0
+    }
+}

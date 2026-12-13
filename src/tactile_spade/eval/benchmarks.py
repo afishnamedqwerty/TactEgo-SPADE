@@ -245,7 +245,7 @@ def evaluate_spade_vs_static_dr(
     pi_hint: PrivilegedHintedPolicy,
     num_envs: int = 24,
     horizon: int = 20,
-    static_grad_steps: int = 45,
+    static_grad_steps: int = 90,
 ) -> StaticDRComparisonResult:
     """Section 8 Phase 3 Comparator: Trains a non-adaptive Static Domain Randomization (DR) baseline
     on a single fixed domain (FragilePinchEnv only) and compares against Tactile-SPADE across all 5
@@ -257,7 +257,7 @@ def evaluate_spade_vs_static_dr(
         num_taxels=robot.taxels.num_taxels,
         max_contacts=cfg.robot.max_contacts,
     ).to(dev)
-    opt = torch.optim.Adam(static_student.parameters(), lr=2.5e-3)
+    opt = torch.optim.Adam(static_student.parameters(), lr=1.5e-3)
 
     # Collect static DR demonstrations ONLY on a single static lift domain (no SPADE curriculum!)
     static_env = FragilePinchEnv(cfg=cfg, robot=robot, num_envs=num_envs, episode_len=horizon + 4, device=str(dev))

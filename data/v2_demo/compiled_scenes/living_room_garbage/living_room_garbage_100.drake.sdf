@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<sdf version="1.7" xmlns:drake="http://drake.mit.edu">
+  <world name="living_room_garbage_100">
+    <model name="trash_bin_lid">
+      <pose>0.5035970608803214 -0.35 0.31 0.0 0.0 0.0</pose>
+      <link name="trash_bin_lid_link">
+        <inertial>
+          <mass>2.2</mass>
+        </inertial>
+        <collision name="trash_bin_lid_collision">
+          <geometry>
+            <box>
+              <size>0.34 0.28 0.62</size>
+            </box>
+          </geometry>
+          <drake:proximity_properties>
+            <drake:compliant_hydroelastic />
+            <drake:hydroelastic_modulus>150000.0</drake:hydroelastic_modulus>
+            <drake:hunt_crossley_dissipation>0.250</drake:hunt_crossley_dissipation>
+            <drake:mu_static>0.550</drake:mu_static>
+            <drake:mu_dynamic>0.420</drake:mu_dynamic>
+            <drake:mesh_resolution_hint>0.005</drake:mesh_resolution_hint>
+          </drake:proximity_properties>
+        </collision>
+      </link>
+    </model>
+    <model name="garbage_bag">
+      <pose>0.5035970608803214 -0.35 0.58 0.0 0.0 0.0</pose>
+      <link name="garbage_bag_link">
+        <inertial>
+          <mass>1.6</mass>
+        </inertial>
+        <collision name="garbage_bag_collision">
+          <geometry>
+            <box>
+              <size>0.32 0.32 0.002</size>
+            </box>
+          </geometry>
+          <drake:proximity_properties>
+            <drake:compliant_hydroelastic />
+            <drake:hydroelastic_modulus>150000.0</drake:hydroelastic_modulus>
+            <drake:hunt_crossley_dissipation>0.250</drake:hunt_crossley_dissipation>
+            <drake:mu_static>0.380</drake:mu_static>
+            <drake:mu_dynamic>0.420</drake:mu_dynamic>
+            <drake:mesh_resolution_hint>0.005</drake:mesh_resolution_hint>
+          </drake:proximity_properties>
+        </collision>
+      </link>
+    </model>
+    <model name="sofa_cushion">
+      <pose>1.1 0.65 0.45 0.0 0.0 0.0</pose>
+      <link name="sofa_cushion_link">
+        <inertial>
+          <mass>0.85</mass>
+        </inertial>
+        <collision name="sofa_cushion_collision">
+          <geometry>
+            <box>
+              <size>0.42 0.42 0.14</size>
+            </box>
+          </geometry>
+          <drake:proximity_properties>
+            <drake:compliant_hydroelastic />
+            <drake:hydroelastic_modulus>150000.0</drake:hydroelastic_modulus>
+            <drake:hunt_crossley_dissipation>0.250</drake:hunt_crossley_dissipation>
+            <drake:mu_static>0.720</drake:mu_static>
+            <drake:mu_dynamic>0.420</drake:mu_dynamic>
+            <drake:mesh_resolution_hint>0.005</drake:mesh_resolution_hint>
+          </drake:proximity_properties>
+        </collision>
+      </link>
+    </model>
+    <model name="coffee_mug_clutter">
+      <pose>0.15 0.25 0.48 0.0 0.0 0.0</pose>
+      <link name="coffee_mug_clutter_link">
+        <inertial>
+          <mass>0.28</mass>
+        </inertial>
+        <collision name="coffee_mug_clutter_collision">
+          <geometry>
+            <cylinder>
+              <radius>0.042</radius>
+              <length>0.095</length>
+            </cylinder>
+          </geometry>
+          <drake:proximity_properties>
+            <drake:compliant_hydroelastic />
+            <drake:hydroelastic_modulus>150000.0</drake:hydroelastic_modulus>
+            <drake:hunt_crossley_dissipation>0.250</drake:hunt_crossley_dissipation>
+            <drake:mu_static>0.420</drake:mu_static>
+            <drake:mu_dynamic>0.420</drake:mu_dynamic>
+            <drake:mesh_resolution_hint>0.005</drake:mesh_resolution_hint>
+          </drake:proximity_properties>
+        </collision>
+      </link>
+    </model>
+  </world>
+</sdf>

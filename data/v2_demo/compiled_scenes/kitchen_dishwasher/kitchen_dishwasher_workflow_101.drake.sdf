@@ -1,0 +1,145 @@
+<?xml version="1.0"?>
+<sdf version="1.7" xmlns:drake="http://drake.mit.edu">
+  <world name="kitchen_dishwasher_workflow_101">
+    <model name="dishwasher_door">
+      <pose>0.48 -0.55 0.42 0.0 0.0 0.0</pose>
+      <link name="dishwasher_door_link">
+        <inertial>
+          <mass>6.5</mass>
+        </inertial>
+        <collision name="dishwasher_door_collision">
+          <geometry>
+            <box>
+              <size>0.6 0.06 0.72</size>
+            </box>
+          </geometry>
+          <drake:proximity_properties>
+            <drake:compliant_hydroelastic />
+            <drake:hydroelastic_modulus>150000.0</drake:hydroelastic_modulus>
+            <drake:hunt_crossley_dissipation>0.250</drake:hunt_crossley_dissipation>
+            <drake:mu_static>0.550</drake:mu_static>
+            <drake:mu_dynamic>0.420</drake:mu_dynamic>
+            <drake:mesh_resolution_hint>0.005</drake:mesh_resolution_hint>
+          </drake:proximity_properties>
+        </collision>
+      </link>
+    </model>
+    <model name="dishwasher_rack">
+      <pose>0.48 -0.55 0.36 0.0 0.0 0.0</pose>
+      <link name="dishwasher_rack_link">
+        <inertial>
+          <mass>1.8</mass>
+        </inertial>
+        <collision name="dishwasher_rack_collision">
+          <geometry>
+            <box>
+              <size>0.52 0.52 0.12</size>
+            </box>
+          </geometry>
+          <drake:proximity_properties>
+            <drake:compliant_hydroelastic />
+            <drake:hydroelastic_modulus>150000.0</drake:hydroelastic_modulus>
+            <drake:hunt_crossley_dissipation>0.250</drake:hunt_crossley_dissipation>
+            <drake:mu_static>0.450</drake:mu_static>
+            <drake:mu_dynamic>0.420</drake:mu_dynamic>
+            <drake:mesh_resolution_hint>0.005</drake:mesh_resolution_hint>
+          </drake:proximity_properties>
+        </collision>
+      </link>
+    </model>
+    <model name="ceramic_dinner_plate">
+      <pose>0.25 0.08870650112211079 0.88 0.0 0.0 0.0</pose>
+      <link name="ceramic_dinner_plate_link">
+        <inertial>
+          <mass>0.42</mass>
+        </inertial>
+        <collision name="ceramic_dinner_plate_collision">
+          <geometry>
+            <cylinder>
+              <radius>0.13</radius>
+              <length>0.02</length>
+            </cylinder>
+          </geometry>
+          <drake:proximity_properties>
+            <drake:compliant_hydroelastic />
+            <drake:hydroelastic_modulus>150000.0</drake:hydroelastic_modulus>
+            <drake:hunt_crossley_dissipation>0.250</drake:hunt_crossley_dissipation>
+            <drake:mu_static>0.280</drake:mu_static>
+            <drake:mu_dynamic>0.220</drake:mu_dynamic>
+            <drake:mesh_resolution_hint>0.005</drake:mesh_resolution_hint>
+          </drake:proximity_properties>
+        </collision>
+      </link>
+    </model>
+    <model name="kitchen_sponge">
+      <pose>0.2 0.22 0.88 0.0 0.0 0.0</pose>
+      <link name="kitchen_sponge_link">
+        <inertial>
+          <mass>0.06</mass>
+        </inertial>
+        <collision name="kitchen_sponge_collision">
+          <geometry>
+            <box>
+              <size>0.11 0.07 0.03</size>
+            </box>
+          </geometry>
+          <drake:proximity_properties>
+            <drake:compliant_hydroelastic />
+            <drake:hydroelastic_modulus>150000.0</drake:hydroelastic_modulus>
+            <drake:hunt_crossley_dissipation>0.250</drake:hunt_crossley_dissipation>
+            <drake:mu_static>0.620</drake:mu_static>
+            <drake:mu_dynamic>0.420</drake:mu_dynamic>
+            <drake:mesh_resolution_hint>0.005</drake:mesh_resolution_hint>
+          </drake:proximity_properties>
+        </collision>
+      </link>
+    </model>
+    <model name="counter_soap_film">
+      <static>true</static>
+      <pose>0.22 0.05 0.86 0.0 0.0 0.0</pose>
+      <link name="counter_soap_film_link">
+        <inertial>
+          <mass>0.02</mass>
+        </inertial>
+        <collision name="counter_soap_film_collision">
+          <geometry>
+            <box>
+              <size>0.6 0.5 0.002</size>
+            </box>
+          </geometry>
+          <drake:proximity_properties>
+            <drake:compliant_hydroelastic />
+            <drake:hydroelastic_modulus>150000.0</drake:hydroelastic_modulus>
+            <drake:hunt_crossley_dissipation>0.250</drake:hunt_crossley_dissipation>
+            <drake:mu_static>0.220</drake:mu_static>
+            <drake:mu_dynamic>0.420</drake:mu_dynamic>
+            <drake:mesh_resolution_hint>0.005</drake:mesh_resolution_hint>
+          </drake:proximity_properties>
+        </collision>
+      </link>
+    </model>
+    <model name="upper_cupboard_door">
+      <pose>0.55 0.3 1.48 0.0 0.0 0.0</pose>
+      <link name="upper_cupboard_door_link">
+        <inertial>
+          <mass>3.1</mass>
+        </inertial>
+        <collision name="upper_cupboard_door_collision">
+          <geometry>
+            <box>
+              <size>0.03 0.45 0.65</size>
+            </box>
+          </geometry>
+          <drake:proximity_properties>
+            <drake:compliant_hydroelastic />
+            <drake:hydroelastic_modulus>150000.0</drake:hydroelastic_modulus>
+            <drake:hunt_crossley_dissipation>0.250</drake:hunt_crossley_dissipation>
+            <drake:mu_static>0.550</drake:mu_static>
+            <drake:mu_dynamic>0.420</drake:mu_dynamic>
+            <drake:mesh_resolution_hint>0.005</drake:mesh_resolution_hint>
+          </drake:proximity_properties>
+        </collision>
+      </link>
+    </model>
+  </world>
+</sdf>

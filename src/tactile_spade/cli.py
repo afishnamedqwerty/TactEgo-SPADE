@@ -107,11 +107,11 @@ def cmd_run_pipeline(
     orch = TactileSPADEOrchestrator(cfg, s2.robot, s3)
     reports = orch.run_closed_loop(
         num_iterations=iterations,
-        group_size=6,
+        group_size=8,
         admit_top_b=4,
         num_eval_envs=32,
         eval_horizon=20,
-        student_grad_steps=48,
+        student_grad_steps=56,
         cosmos_clips_per_iter=2,
     )
     dash.record_spade_iterations(reports)
@@ -170,6 +170,12 @@ def main() -> None:
     p_run.add_argument("--iterations", type=int, default=3)
     p_run.add_argument("--num-videos", type=int, default=2)
 
+    p_v2 = sub.add_parser("run-v2", help="Run Tactile-SPADE v2.0 (Humanoid, Multi-Physics, OpenUSD/MJCF/Drake, SASH/AMP, CBF, Real2Sim)")
+    p_v2.add_argument("--output-dir", type=str, default="data/v2_demo")
+
+    p_check = sub.add_parser("check-integrations", help="Audit all core & third-party SDK/endpoint/checkpoint integrations")
+    p_check.add_argument("--integrations-config", type=str, default=None, help="Path to configs/integrations.yaml")
+
     args = parser.parse_args()
     if args.command == "calibrate":
         cmd_calibrate(args.config)
@@ -177,6 +183,30 @@ def main() -> None:
         cmd_bench_sim(args.config, num_envs=args.num_envs, steps=args.steps)
     elif args.command == "run-pipeline":
         cmd_run_pipeline(args.config, args.output_dir, args.iterations, args.num_videos)
+    elif args.command == "check-integrations":
+        from tactile_spade.v2 import load_integrations_config, probe_all_integrations, render_integration_probe_table
+
+        icfg = load_integrations_config(args.integrations_config)
+        items = probe_all_integrations(icfg)
+        print(render_integration_probe_table(items))
+    elif args.command == "run-v2":
+        from tactile_spade.v2 import TactileSPADEV2Orchestrator
+
+        orch = TactileSPADEV2Orchestrator()
+        rep = orch.run_full_v2_demonstration(args.output_dir)
+        print(f"Tactile-SPADE v2.0 Complete -> {args.output_dir}/v2_architecture_report.json")
+        for d in rep.domains:
+            print(
+                f"  [{d.domain_key}] sim2sim={d.sim2sim_passed} (pos_diff={d.sim2sim_pos_diff_m*1000:.2f}mm, "
+                f"drake_emd={d.drake_pressure_emd:.4f}) | SASH steps={d.long_horizon_steps_completed} "
+                f"| AMP={d.mean_amp_style_reward:.2f} | CBF hits={d.cbf_interventions} "
+                f"| VLA/WAM loss {d.vla_wam_loss_start:.3f}->{d.vla_wam_loss_end:.3f}"
+            )
+        print(
+            f"  Whole-Body ZMP Balanced={rep.whole_body_zmp_balanced} (bimanual wrench err={rep.bimanual_wrench_err_n:.3f}N) | "
+            f"Surgical RCM dev={rep.surgical_rcm_dev_mm:.3f}mm (safe={rep.surgical_tissue_safe}) | "
+            f"Real2Sim fitted mu={rep.real2sim_fitted_mu:.3f}, E={rep.real2sim_fitted_youngs_pa:.0f}Pa"
+        )
 
 
 if __name__ == "__main__":

@@ -178,9 +178,14 @@ class BaseTactileSPADEEnv(TactileSPADEEnv):
         occ = float(spec.get("visual_occlusion", 0.15))
 
         # Deployable student observation: egocentric visual latent + noisy proprio + noisy/DR taxels
-        vis_clean = torch.cat([self.obj_pos, self.goal_pos, self.obj_vel, self.obj_dof], dim=-1)  # (B, 10)
-        vis_noise_std = 0.005 + 0.08 * occ
-        vis_feat = vis_clean * (1.0 - 0.6 * occ) + torch.randn_like(vis_clean) * vis_noise_std
+        # Visual occlusion degrades observed obj_pos/obj_vel, while commanded goal_pos & task_flag stay intact
+        is_art = 1.0 if str(spec.get("task_type", "lift")) == "articulated_detent" else 0.0
+        task_flag = torch.full((B, 1), is_art, device=self.device, dtype=torch.float32)
+        vis_noise_std = 0.004 + 0.035 * occ
+        obj_pos_vis = self.obj_pos + torch.randn_like(self.obj_pos) * vis_noise_std
+        obj_vel_vis = self.obj_vel * (1.0 - 0.5 * occ) + torch.randn_like(self.obj_vel) * vis_noise_std
+        goal_delta_vis = self.goal_pos - obj_pos_vis
+        vis_feat = torch.cat([obj_pos_vis, goal_delta_vis, obj_vel_vis, task_flag], dim=-1)  # (B, 10)
 
         q_noisy = self.q + torch.randn_like(self.q) * 0.004
         qd_noisy = self.qd + torch.randn_like(self.qd) * 0.015
@@ -198,7 +203,7 @@ class BaseTactileSPADEEnv(TactileSPADEEnv):
             "proprio": proprio,
             "tactile_pressure": tactile_obs,
             "probing_active": self.probing_active.float().unsqueeze(-1),
-            "obj_state_priv": torch.cat([self.obj_pos, self.obj_vel, self.goal_pos, self.obj_dof], dim=-1),
+            "obj_state_priv": torch.cat([self.obj_pos, self.obj_vel, self.goal_pos, self.obj_dof, task_flag], dim=-1),
         }
 
         # Reference 6D wrench horizon (gravity + goal-directed acceleration)

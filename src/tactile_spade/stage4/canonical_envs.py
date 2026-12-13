@@ -33,7 +33,7 @@ class FragilePinchEnv(BaseTactileSPADEEnv):
 
 
 class LowMuShearLiftEnv(BaseTactileSPADEEnv):
-    """Domain 2: Lift a low-friction wet cylinder (mu ~ 0.24-0.34) without tangential slip."""
+    """Domain 2: Lift a heavy low-friction wet cylinder (mu ~ 0.20-0.30) without tangential slip."""
 
     def get_scene_spec(self) -> Dict[str, Any]:
         return {
@@ -42,13 +42,13 @@ class LowMuShearLiftEnv(BaseTactileSPADEEnv):
             "object_uri": "simready://bottles/wet_glass_cylinder.usd",
             "object_shape": "cylinder",
             "object_extents": (0.032, 0.032, 0.12),
-            "goal_offset": [0.0, 0.0, 0.10],
-            "fragility_ceiling_pa": 32000.0,
+            "goal_offset": [0.06, 0.0, 0.11],
+            "fragility_ceiling_pa": 36000.0,
             "v_slip_max": 0.015,
             "visual_occlusion": 0.15,
             "domain_randomization": {
-                "mass_kg": (0.20, 0.36),
-                "mu_static": (0.24, 0.36),
+                "mass_kg": (0.28, 0.42),
+                "mu_static": (0.20, 0.30),
                 "stiffness_eff": (1.6e5, 2.4e5),
             },
             "tactile_taxonomy_tags": ["precision-shear"],
@@ -58,7 +58,7 @@ class LowMuShearLiftEnv(BaseTactileSPADEEnv):
 
 
 class BlindInHandReorientationEnv(BaseTactileSPADEEnv):
-    """Domain 3: Manipulate object under heavy 65% visual thumb/hand occlusion relying on touch."""
+    """Domain 3: Reorient/translate object laterally under heavy 65% visual thumb/hand occlusion."""
 
     def get_scene_spec(self) -> Dict[str, Any]:
         return {
@@ -67,7 +67,7 @@ class BlindInHandReorientationEnv(BaseTactileSPADEEnv):
             "object_uri": "simready://blocks/precision_prism.usd",
             "object_shape": "box",
             "object_extents": (0.050, 0.050, 0.075),
-            "goal_offset": [0.02, 0.02, 0.08],
+            "goal_offset": [-0.075, 0.065, 0.045],
             "fragility_ceiling_pa": 26000.0,
             "v_slip_max": 0.020,
             "visual_occlusion": 0.65,

@@ -1,0 +1,21 @@
+{
+  "attributes": {
+    "clip_id": "cosmos_spade_rollout_SpadeEnv_02_0013_16_wet_workshop_glare",
+    "source_robot_episode_id": "spade_rollout_SpadeEnv_02_0013_16",
+    "fps": 16.0,
+    "T": 10,
+    "prompt": "Egocentric POV through head-mounted camera of a metallic robotic dexterous hand with black elastomer fingertip pads gently twisting a wet frosted-glass bottle cap on a cluttered stainless-steel workshop bench under harsh overhead fluorescent lighting, realistic specular highlights, subtle motion blur.",
+    "negative_prompt": "floating fingers, fused digits, interpenetrating mesh, cartoon, low contrast",
+    "controlnet_spec_json": "{\"model\": \"nvidia/Cosmos-Transfer2.5-2B/robot-multiview-control\", \"prompt\": \"Egocentric POV through head-mounted camera of a metallic robotic dexterous hand with black elastomer fingertip pads gently twisting a wet frosted-glass bottle cap on a cluttered stainless-steel workshop bench under harsh overhead fluorescent lighting, realistic specular highlights, subtle motion blur.\", \"negative_prompt\": \"floating fingers, fused digits, interpenetrating mesh, cartoon, low contrast\", \"video_config\": {\"fps\": 16, \"resolution\": \"480p\", \"autoregressive_sliding_window\": true}, \"controlnet_specs\": {\"depth\": {\"video_path\": \"s3://tactile-spade/controls/spade_rollout_SpadeEnv_02_0013_16/depth.mp4\", \"control_weight\": 0.85}, \"segmentation\": {\"video_path\": \"s3://tactile-spade/controls/spade_rollout_SpadeEnv_02_0013_16/seg.mp4\", \"control_weight\": 0.9}, \"edge\": {\"video_path\": \"s3://tactile-spade/controls/spade_rollout_SpadeEnv_02_0013_16/edge.mp4\", \"control_weight\": 0.7}, \"vis_blur\": {\"video_path\": \"s3://tactile-spade/controls/spade_rollout_SpadeEnv_02_0013_16/rgb.mp4\", \"control_weight\": 0.25}}}",
+    "mask_iou_score": 0.9999410724808484,
+    "cosmos_reason_score": 0.9948307765223435,
+    "passed_audit": true,
+    "domain_tags": [
+      "wet-surface",
+      "specular-glare",
+      "industrial-bench"
+    ]
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}

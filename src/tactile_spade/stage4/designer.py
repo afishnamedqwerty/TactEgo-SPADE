@@ -237,7 +237,7 @@ class TactileEnvironmentDesigner(nn.Module):
             task_type = "lift"
             shape = "cylinder"
             extents = (0.032, 0.032, 0.115)
-            goal_offset = [0.0, 0.0, 0.095]
+            goal_offset = [0.055, 0.0, 0.105]
             detent = 0.0
             tags = ["precision-shear"]
             hint_txt = f"Counter low friction (mu~{mu_mid:.2f}) with sufficient normal load to prevent slip."
@@ -245,7 +245,7 @@ class TactileEnvironmentDesigner(nn.Module):
             task_type = "lift"
             shape = "box"
             extents = (0.048, 0.048, 0.075)
-            goal_offset = [0.015, 0.015, 0.085]
+            goal_offset = [-0.07, 0.06, 0.05]
             detent = 0.0
             tags = ["blind-regrasp", "in-hand-gait"]
             hint_txt = f"Localize 3D contacts from taxels under {int(occ * 100)}% visual occlusion."

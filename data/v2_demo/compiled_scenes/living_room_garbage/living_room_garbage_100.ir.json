@@ -1,0 +1,246 @@
+{
+  "scene_id": "living_room_garbage_100",
+  "domain_name": "living_room_cleanup_and_garbage",
+  "description": "Tidy living room clutter, open articulated trash bin, tie and carry tearable garbage bag.",
+  "gravity": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "robot": {
+    "embodiment_type": "humanoid_bimanual",
+    "urdf_path": "assets/urdf/humanoid_bimanual_tactile.urdf",
+    "base_position": [
+      -0.55,
+      0.0,
+      0.0
+    ],
+    "base_yaw": 0.0,
+    "enable_locomotion": true,
+    "enable_bimanual": true,
+    "attached_tools": {},
+    "rcm_port_world": null
+  },
+  "objects": [
+    {
+      "object_id": "trash_bin_lid",
+      "category": "articulated_trash_bin",
+      "asset_uri": "simready://household/step_trash_bin.usd",
+      "shape": "box",
+      "extents": [
+        0.34,
+        0.28,
+        0.62
+      ],
+      "position": [
+        0.5035970608803214,
+        -0.35,
+        0.31
+      ],
+      "orientation_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": {
+        "kind": "articulated",
+        "mass_kg": 2.2,
+        "mu_static": 0.55,
+        "mu_dynamic": 0.42,
+        "youngs_modulus_pa": 180000.0,
+        "poisson_ratio": 0.38,
+        "damping_alpha": 0.25,
+        "fragility_ceiling_pa": 25000.0,
+        "tear_stress_pa": null,
+        "hydroelastic_modulus_pa": 150000.0,
+        "viscosity_pa_s": 0.001
+      },
+      "articulation": {
+        "name": "lid_hinge",
+        "joint_type": "revolute",
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "lower": 0.0,
+        "upper": 1.45,
+        "damping": 0.15,
+        "detent_torque_nm": 0.18,
+        "initial_q": 0.0
+      },
+      "semantic_state": {
+        "room": "living_room",
+        "is_open": false
+      },
+      "is_static": false
+    },
+    {
+      "object_id": "garbage_bag",
+      "category": "plastic_trash_bag",
+      "asset_uri": "procedural://cloth/ldpe_trash_bag.usd",
+      "shape": "sheet",
+      "extents": [
+        0.32,
+        0.32,
+        0.002
+      ],
+      "position": [
+        0.5035970608803214,
+        -0.35,
+        0.58
+      ],
+      "orientation_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": {
+        "kind": "cloth_shell",
+        "mass_kg": 1.6,
+        "mu_static": 0.38,
+        "mu_dynamic": 0.42,
+        "youngs_modulus_pa": 280000.0,
+        "poisson_ratio": 0.38,
+        "damping_alpha": 0.25,
+        "fragility_ceiling_pa": 35000.0,
+        "tear_stress_pa": 52000.0,
+        "hydroelastic_modulus_pa": 150000.0,
+        "viscosity_pa_s": 0.001
+      },
+      "articulation": null,
+      "semantic_state": {
+        "room": "living_room",
+        "is_tied": false,
+        "is_inside_bin": true
+      },
+      "is_static": false
+    },
+    {
+      "object_id": "sofa_cushion",
+      "category": "deformable_cushion",
+      "asset_uri": "simready://furniture/linen_cushion.usd",
+      "shape": "box",
+      "extents": [
+        0.42,
+        0.42,
+        0.14
+      ],
+      "position": [
+        1.1,
+        0.65,
+        0.45
+      ],
+      "orientation_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": {
+        "kind": "soft_fem_tissue",
+        "mass_kg": 0.85,
+        "mu_static": 0.72,
+        "mu_dynamic": 0.42,
+        "youngs_modulus_pa": 35000.0,
+        "poisson_ratio": 0.35,
+        "damping_alpha": 0.25,
+        "fragility_ceiling_pa": 24000.0,
+        "tear_stress_pa": null,
+        "hydroelastic_modulus_pa": 150000.0,
+        "viscosity_pa_s": 0.001
+      },
+      "articulation": null,
+      "semantic_state": {
+        "room": "living_room",
+        "is_tidy": false
+      },
+      "is_static": false
+    },
+    {
+      "object_id": "coffee_mug_clutter",
+      "category": "fragile_ceramic_mug",
+      "asset_uri": "simready://kitchen/ceramic_mug.usd",
+      "shape": "thin_cup",
+      "extents": [
+        0.042,
+        0.042,
+        0.095
+      ],
+      "position": [
+        0.15,
+        0.25,
+        0.48
+      ],
+      "orientation_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": {
+        "kind": "rigid",
+        "mass_kg": 0.28,
+        "mu_static": 0.42,
+        "mu_dynamic": 0.42,
+        "youngs_modulus_pa": 180000.0,
+        "poisson_ratio": 0.38,
+        "damping_alpha": 0.25,
+        "fragility_ceiling_pa": 18000.0,
+        "tear_stress_pa": null,
+        "hydroelastic_modulus_pa": 150000.0,
+        "viscosity_pa_s": 0.001
+      },
+      "articulation": null,
+      "semantic_state": {
+        "room": "living_room",
+        "is_dirty": true
+      },
+      "is_static": false
+    }
+  ],
+  "verifier": {
+    "task_family": "bimanual_garbage_bag_lift",
+    "goal_predicates": [],
+    "target_object_id": "garbage_bag",
+    "goal_position": [
+      0.5035970608803214,
+      -0.35,
+      0.88
+    ],
+    "goal_dof": null,
+    "fragility_ceiling_pa": 35000.0,
+    "max_von_mises_stress_pa": 52000.0,
+    "max_slip_speed_mps": 0.025,
+    "max_rcm_deviation_m": null,
+    "probing_window_sec": 0.75,
+    "probing_force_ceiling_n": 2.0,
+    "episode_horizon_steps": 60,
+    "control_hz": 30.0,
+    "sim_hz": 240.0
+  },
+  "domain_randomization": {
+    "mass_scale": [
+      0.75,
+      1.35
+    ],
+    "mu_scale": [
+      0.75,
+      1.25
+    ],
+    "stiffness_scale": [
+      0.6,
+      1.6
+    ],
+    "visual_occlusion": 0.15,
+    "lighting_intensity": [
+      0.7,
+      1.3
+    ]
+  },
+  "cosmos_prompt": "Egocentric POV from a humanoid robot in a sunlit modern living room opening a stainless trash bin and lifting a dark plastic garbage bag with both dexterous tactile hands.",
+  "tactile_taxonomy_tags": [
+    "bimanual-lift",
+    "cloth-tear-safe",
+    "whole-body-balance"
+  ],
+  "skill_hint_text": "Distribute garbage bag load symmetrically across both hands to keep tensile stress below tear limit and ZMP centered."
+}

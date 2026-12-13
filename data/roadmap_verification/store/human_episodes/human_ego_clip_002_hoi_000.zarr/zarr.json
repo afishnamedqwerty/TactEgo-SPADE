@@ -1,0 +1,15 @@
+{
+  "attributes": {
+    "episode_id": "human_ego_clip_002_hoi_000",
+    "fps": 30.0,
+    "T": 36,
+    "object_asset_uri": "simready://switches/rotary_detent_knob.urdf",
+    "object_is_articulated": true,
+    "has_object_dof_q": true,
+    "reproj_err_px": 0.874637195623321,
+    "interpenetration_cm3": 0.0,
+    "temporal_jitter_m": 0.0012084095505997539
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}
