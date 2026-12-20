@@ -1,0 +1,960 @@
+{
+  "arms": {
+    "guided": {
+      "risk_mae": {
+        "selected": 0.38970917671395,
+        "skipped": 0.2878828539978713
+      },
+      "ticks": 79104,
+      "dev_ticks": 39424,
+      "test_ticks": 39424,
+      "training_seconds": 33.95148719800636,
+      "selected": [
+        "turn-hold",
+        "turn-hold",
+        "turn-release",
+        "press-recover-release",
+        "press-hold",
+        "press-hold",
+        "press-recover-hold",
+        "turn-recover-hold"
+      ],
+      "routes": [
+        "practice",
+        "practice",
+        "practice",
+        "practice",
+        "practice",
+        "rehearse",
+        "rehearse",
+        "practice"
+      ],
+      "gains": [
+        0.0,
+        0.0,
+        0.14285714285714285,
+        0.35714285714285715,
+        0.14285714285714285,
+        0.8571428571428572,
+        -0.2857142857142857,
+        0.0
+      ],
+      "dev_totals": [
+        {
+          "goal": 4,
+          "proprio": 4,
+          "touch": 3,
+          "swapped": 2
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 8,
+          "swapped": 0
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 8,
+          "swapped": 0
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 12,
+          "swapped": 0
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 9,
+          "swapped": 0
+        },
+        {
+          "goal": 5,
+          "proprio": 11,
+          "touch": 10,
+          "swapped": 0
+        },
+        {
+          "goal": 8,
+          "proprio": 14,
+          "touch": 16,
+          "swapped": 0
+        },
+        {
+          "goal": 8,
+          "proprio": 16,
+          "touch": 12,
+          "swapped": 0
+        },
+        {
+          "goal": 8,
+          "proprio": 16,
+          "touch": 15,
+          "swapped": 0
+        }
+      ],
+      "test_outcomes": {
+        "goal": [
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "proprio": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "touch": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "swapped": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "test_totals": {
+        "goal": 8,
+        "proprio": 16,
+        "touch": 16,
+        "swapped": 0
+      }
+    },
+    "uniform": {
+      "risk_mae": {
+        "selected": 0.5302175527758664,
+        "skipped": 0.18908940092660487
+      },
+      "ticks": 79104,
+      "dev_ticks": 39424,
+      "test_ticks": 39424,
+      "training_seconds": 32.96179436898092,
+      "selected": [
+        "turn-hold",
+        "turn-hold",
+        "turn-release",
+        "press-recover-hold",
+        "press-hold",
+        "press-hold",
+        "press-recover-hold",
+        "turn-recover-hold"
+      ],
+      "routes": [
+        "practice",
+        "practice",
+        "practice",
+        "practice",
+        "practice",
+        "rehearse",
+        "rehearse",
+        "rehearse"
+      ],
+      "gains": [
+        0.0,
+        0.0,
+        0.14285714285714285,
+        -0.07142857142857142,
+        0.35714285714285715,
+        0.7857142857142857,
+        -0.2857142857142857,
+        0.0
+      ],
+      "dev_totals": [
+        {
+          "goal": 4,
+          "proprio": 4,
+          "touch": 3,
+          "swapped": 2
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 8,
+          "swapped": 0
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 8,
+          "swapped": 0
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 12,
+          "swapped": 0
+        },
+        {
+          "goal": 7,
+          "proprio": 12,
+          "touch": 13,
+          "swapped": 0
+        },
+        {
+          "goal": 6,
+          "proprio": 8,
+          "touch": 8,
+          "swapped": 0
+        },
+        {
+          "goal": 5,
+          "proprio": 13,
+          "touch": 14,
+          "swapped": 0
+        },
+        {
+          "goal": 7,
+          "proprio": 13,
+          "touch": 10,
+          "swapped": 0
+        },
+        {
+          "goal": 6,
+          "proprio": 12,
+          "touch": 14,
+          "swapped": 0
+        }
+      ],
+      "test_outcomes": {
+        "goal": [
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "proprio": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "touch": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "swapped": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "test_totals": {
+        "goal": 6,
+        "proprio": 12,
+        "touch": 12,
+        "swapped": 0
+      }
+    },
+    "stratified": {
+      "risk_mae": {
+        "selected": 0.39991210645530373,
+        "skipped": 0.4428108623251319
+      },
+      "ticks": 78976,
+      "dev_ticks": 39424,
+      "test_ticks": 39424,
+      "training_seconds": 33.06401593796909,
+      "selected": [
+        "press-hold",
+        "press-release",
+        "press-recover-hold",
+        "press-recover-release",
+        "turn-hold",
+        "turn-release",
+        "turn-recover-hold",
+        "turn-recover-release"
+      ],
+      "routes": [
+        "practice",
+        "practice",
+        "rehearse",
+        "practice",
+        "practice",
+        "practice",
+        "rehearse",
+        "rehearse"
+      ],
+      "gains": [
+        0.0,
+        0.0,
+        1.4285714285714286,
+        0.4285714285714286,
+        -0.07142857142857142,
+        1.0,
+        -0.14285714285714285,
+        0.0
+      ],
+      "dev_totals": [
+        {
+          "goal": 4,
+          "proprio": 4,
+          "touch": 3,
+          "swapped": 2
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 8,
+          "swapped": 0
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 8,
+          "swapped": 0
+        },
+        {
+          "goal": 8,
+          "proprio": 11,
+          "touch": 10,
+          "swapped": 0
+        },
+        {
+          "goal": 7,
+          "proprio": 15,
+          "touch": 12,
+          "swapped": 0
+        },
+        {
+          "goal": 8,
+          "proprio": 16,
+          "touch": 11,
+          "swapped": 0
+        },
+        {
+          "goal": 8,
+          "proprio": 16,
+          "touch": 16,
+          "swapped": 0
+        },
+        {
+          "goal": 8,
+          "proprio": 16,
+          "touch": 14,
+          "swapped": 0
+        },
+        {
+          "goal": 8,
+          "proprio": 16,
+          "touch": 15,
+          "swapped": 0
+        }
+      ],
+      "test_outcomes": {
+        "goal": [
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "proprio": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "touch": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "swapped": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "test_totals": {
+        "goal": 8,
+        "proprio": 16,
+        "touch": 15,
+        "swapped": 0
+      }
+    },
+    "frozen": {
+      "risk_mae": {
+        "selected": 0.5327483989094617,
+        "skipped": 0.19584784252219833
+      },
+      "ticks": 79104,
+      "dev_ticks": 39424,
+      "test_ticks": 39424,
+      "training_seconds": 32.683162674016785,
+      "selected": [
+        "turn-hold",
+        "turn-hold",
+        "turn-release",
+        "press-recover-hold",
+        "press-hold",
+        "press-hold",
+        "press-recover-hold",
+        "turn-recover-hold"
+      ],
+      "routes": [
+        "practice",
+        "practice",
+        "practice",
+        "rehearse",
+        "practice",
+        "rehearse",
+        "rehearse",
+        "rehearse"
+      ],
+      "gains": [
+        0.0,
+        0.0,
+        0.14285714285714285,
+        -0.07142857142857142,
+        0.0,
+        0.9285714285714286,
+        -0.21428571428571427,
+        0.07142857142857142
+      ],
+      "dev_totals": [
+        {
+          "goal": 4,
+          "proprio": 4,
+          "touch": 3,
+          "swapped": 2
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 8,
+          "swapped": 0
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 8,
+          "swapped": 0
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 12,
+          "swapped": 0
+        },
+        {
+          "goal": 7,
+          "proprio": 14,
+          "touch": 12,
+          "swapped": 0
+        },
+        {
+          "goal": 6,
+          "proprio": 8,
+          "touch": 8,
+          "swapped": 0
+        },
+        {
+          "goal": 5,
+          "proprio": 12,
+          "touch": 13,
+          "swapped": 0
+        },
+        {
+          "goal": 7,
+          "proprio": 13,
+          "touch": 10,
+          "swapped": 0
+        },
+        {
+          "goal": 6,
+          "proprio": 12,
+          "touch": 12,
+          "swapped": 0
+        }
+      ],
+      "test_outcomes": {
+        "goal": [
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "proprio": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "touch": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "swapped": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "test_totals": {
+        "goal": 6,
+        "proprio": 13,
+        "touch": 14,
+        "swapped": 0
+      }
+    },
+    "regret": {
+      "risk_mae": {
+        "selected": 0.5302175527758664,
+        "skipped": 0.18908940092660487
+      },
+      "ticks": 79104,
+      "dev_ticks": 39424,
+      "test_ticks": 39424,
+      "training_seconds": 32.7437032549642,
+      "selected": [
+        "turn-hold",
+        "turn-hold",
+        "turn-release",
+        "press-recover-hold",
+        "press-hold",
+        "press-hold",
+        "press-recover-hold",
+        "turn-recover-hold"
+      ],
+      "routes": [
+        "practice",
+        "practice",
+        "practice",
+        "practice",
+        "practice",
+        "rehearse",
+        "rehearse",
+        "rehearse"
+      ],
+      "gains": [
+        0.0,
+        0.0,
+        0.14285714285714285,
+        -0.07142857142857142,
+        0.35714285714285715,
+        0.7857142857142857,
+        -0.2857142857142857,
+        0.0
+      ],
+      "dev_totals": [
+        {
+          "goal": 4,
+          "proprio": 4,
+          "touch": 3,
+          "swapped": 2
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 8,
+          "swapped": 0
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 8,
+          "swapped": 0
+        },
+        {
+          "goal": 4,
+          "proprio": 8,
+          "touch": 12,
+          "swapped": 0
+        },
+        {
+          "goal": 7,
+          "proprio": 12,
+          "touch": 13,
+          "swapped": 0
+        },
+        {
+          "goal": 6,
+          "proprio": 8,
+          "touch": 8,
+          "swapped": 0
+        },
+        {
+          "goal": 5,
+          "proprio": 13,
+          "touch": 14,
+          "swapped": 0
+        },
+        {
+          "goal": 7,
+          "proprio": 13,
+          "touch": 10,
+          "swapped": 0
+        },
+        {
+          "goal": 6,
+          "proprio": 12,
+          "touch": 14,
+          "swapped": 0
+        }
+      ],
+      "test_outcomes": {
+        "goal": [
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "proprio": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "touch": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "swapped": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "test_totals": {
+        "goal": 6,
+        "proprio": 12,
+        "touch": 12,
+        "swapped": 0
+      }
+    }
+  },
+  "config": {
+    "schema": "design-2",
+    "capture": "0f5680c4f50b27ea715bc385fb6414a6f9f5af7d7f19a0fc97fa1a7a9cf7da2c",
+    "urdf": "6754896fef5a0e40f41dc2ebe9a8a16982645233ab3f2929506a9d742bf8d5fd",
+    "seed": 17,
+    "stiffness": [
+      38.0,
+      128.0
+    ],
+    "sensor": {
+      "gain": 1.0,
+      "tau_s": 0.0,
+      "delay_ticks": 0,
+      "disabled": []
+    },
+    "engine": "3.3.7",
+    "device": "cuda",
+    "base": "random-cosmos-smoke-v2"
+  },
+  "fit": "d8abe71a67c07e149f85ba7eb31c8905a6cc487740642a4b53501f4cf73b14fd",
+  "rounds": 8,
+  "families": [
+    "press-hold",
+    "press-release",
+    "press-recover-hold",
+    "press-recover-release",
+    "turn-hold",
+    "turn-release",
+    "turn-recover-hold",
+    "turn-recover-release"
+  ],
+  "development_ceilings": {
+    "scene": 1.0,
+    "goal": 0.5,
+    "informative": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "test_ceilings": {
+    "scene": 1.0,
+    "goal": 0.5,
+    "informative": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "promoted": false
+}

@@ -1,0 +1,362 @@
+[
+  {
+    "scene": {
+      "mass_kg": 0.15412844036697246,
+      "friction": 0.5,
+      "com_x_m": 0.0,
+      "external_torque_y_nm": 0.0
+    },
+    "family": "centered_ballast",
+    "level_n": 1.25,
+    "rates_hz": {
+      "960": {
+        "held": false,
+        "max_displacement_m": 0.015191778177738454,
+        "max_rotation_rad": 0.012782204932667405,
+        "peak_pad_mean_pa": 42922.911038874794
+      },
+      "1920": {
+        "held": false,
+        "max_displacement_m": 0.015296105559996366,
+        "max_rotation_rad": 0.009035792189061339,
+        "peak_pad_mean_pa": 38536.92511659641
+      },
+      "3840": {
+        "held": false,
+        "max_displacement_m": 0.01512707768115554,
+        "max_rotation_rad": 5.952525410648089e-16,
+        "peak_pad_mean_pa": 38600.08475341558
+      }
+    }
+  },
+  {
+    "scene": {
+      "mass_kg": 0.15412844036697246,
+      "friction": 0.5,
+      "com_x_m": 0.0,
+      "external_torque_y_nm": 0.0
+    },
+    "family": "centered_ballast",
+    "level_n": 1.6,
+    "rates_hz": {
+      "960": {
+        "held": true,
+        "max_displacement_m": 2.5112496205952754e-05,
+        "max_rotation_rad": 3.383881249667832e-17,
+        "peak_pad_mean_pa": 13334.049842172539
+      },
+      "1920": {
+        "held": true,
+        "max_displacement_m": 2.4955397455372102e-05,
+        "max_rotation_rad": 1.3863134342736575e-14,
+        "peak_pad_mean_pa": 13333.868433810645
+      },
+      "3840": {
+        "held": true,
+        "max_displacement_m": 2.4879337938928794e-05,
+        "max_rotation_rad": 1.4477406045792956e-17,
+        "peak_pad_mean_pa": 13333.985520221891
+      }
+    }
+  },
+  {
+    "scene": {
+      "mass_kg": 0.12,
+      "friction": 0.3892857142857143,
+      "com_x_m": 0.0,
+      "external_torque_y_nm": 0.0
+    },
+    "family": "surface_change",
+    "level_n": 1.25,
+    "rates_hz": {
+      "960": {
+        "held": false,
+        "max_displacement_m": 0.015228769538652012,
+        "max_rotation_rad": 0.010594610748433306,
+        "peak_pad_mean_pa": 42019.52772690322
+      },
+      "1920": {
+        "held": false,
+        "max_displacement_m": 0.015342228345632463,
+        "max_rotation_rad": 0.008578985329121358,
+        "peak_pad_mean_pa": 35823.78782144991
+      },
+      "3840": {
+        "held": false,
+        "max_displacement_m": 0.015223311512005126,
+        "max_rotation_rad": 0.014425980949570124,
+        "peak_pad_mean_pa": 31231.059023729074
+      }
+    }
+  },
+  {
+    "scene": {
+      "mass_kg": 0.12,
+      "friction": 0.3892857142857143,
+      "com_x_m": 0.0,
+      "external_torque_y_nm": 0.0
+    },
+    "family": "surface_change",
+    "level_n": 1.6,
+    "rates_hz": {
+      "960": {
+        "held": true,
+        "max_displacement_m": 2.0895116574079368e-05,
+        "max_rotation_rad": 4.185989054366773e-17,
+        "peak_pad_mean_pa": 13334.035725595666
+      },
+      "1920": {
+        "held": true,
+        "max_displacement_m": 2.074659707969849e-05,
+        "max_rotation_rad": 6.916128057074117e-14,
+        "peak_pad_mean_pa": 13333.849742254786
+      },
+      "3840": {
+        "held": true,
+        "max_displacement_m": 2.067572466015107e-05,
+        "max_rotation_rad": 2.547747145304244e-13,
+        "peak_pad_mean_pa": 13333.963760439075
+      }
+    }
+  },
+  {
+    "scene": {
+      "mass_kg": 0.12,
+      "friction": 0.5,
+      "com_x_m": 0.008532110091743119,
+      "external_torque_y_nm": 0.0
+    },
+    "family": "eccentric_ballast",
+    "level_n": 1.25,
+    "rates_hz": {
+      "960": {
+        "held": true,
+        "max_displacement_m": 4.0969311859130845e-05,
+        "max_rotation_rad": 0.00043939925211668103,
+        "peak_pad_mean_pa": 10509.446751929227
+      },
+      "1920": {
+        "held": true,
+        "max_displacement_m": 4.081346200898084e-05,
+        "max_rotation_rad": 0.00043959967350225293,
+        "peak_pad_mean_pa": 10510.83874013996
+      },
+      "3840": {
+        "held": true,
+        "max_displacement_m": 4.0799848585046714e-05,
+        "max_rotation_rad": 0.0004401830581409915,
+        "peak_pad_mean_pa": 10510.872418307019
+      }
+    }
+  },
+  {
+    "scene": {
+      "mass_kg": 0.12,
+      "friction": 0.5,
+      "com_x_m": 0.008532110091743119,
+      "external_torque_y_nm": 0.0
+    },
+    "family": "eccentric_ballast",
+    "level_n": 1.6,
+    "rates_hz": {
+      "960": {
+        "held": true,
+        "max_displacement_m": 2.0821069845139058e-05,
+        "max_rotation_rad": 0.00016368968601517396,
+        "peak_pad_mean_pa": 13436.0887694158
+      },
+      "1920": {
+        "held": true,
+        "max_displacement_m": 2.2985257778006173e-05,
+        "max_rotation_rad": 0.00035616185734365665,
+        "peak_pad_mean_pa": 13422.759775290222
+      },
+      "3840": {
+        "held": true,
+        "max_displacement_m": 2.0449037720232696e-05,
+        "max_rotation_rad": 0.0001598903917932693,
+        "peak_pad_mean_pa": 13334.2663310121
+      }
+    }
+  },
+  {
+    "scene": {
+      "mass_kg": 0.12,
+      "friction": 0.5,
+      "com_x_m": -0.008532110091743119,
+      "external_torque_y_nm": 0.0
+    },
+    "family": "eccentric_ballast",
+    "level_n": 1.25,
+    "rates_hz": {
+      "960": {
+        "held": true,
+        "max_displacement_m": 4.098977806100338e-05,
+        "max_rotation_rad": 0.0004394170163482276,
+        "peak_pad_mean_pa": 10509.754861813293
+      },
+      "1920": {
+        "held": true,
+        "max_displacement_m": 4.082490962897249e-05,
+        "max_rotation_rad": 0.00043960876027310247,
+        "peak_pad_mean_pa": 10510.851861812644
+      },
+      "3840": {
+        "held": true,
+        "max_displacement_m": 4.0799759006336724e-05,
+        "max_rotation_rad": 0.00044018284520540307,
+        "peak_pad_mean_pa": 10510.904474313626
+      }
+    }
+  },
+  {
+    "scene": {
+      "mass_kg": 0.12,
+      "friction": 0.5,
+      "com_x_m": -0.008532110091743119,
+      "external_torque_y_nm": 0.0
+    },
+    "family": "eccentric_ballast",
+    "level_n": 1.6,
+    "rates_hz": {
+      "960": {
+        "held": true,
+        "max_displacement_m": 2.080804108040427e-05,
+        "max_rotation_rad": 0.0001614111545807427,
+        "peak_pad_mean_pa": 13430.22083433357
+      },
+      "1920": {
+        "held": true,
+        "max_displacement_m": 2.0491749378629775e-05,
+        "max_rotation_rad": 0.00016012199850938208,
+        "peak_pad_mean_pa": 13334.266091838623
+      },
+      "3840": {
+        "held": true,
+        "max_displacement_m": 2.0447068338697717e-05,
+        "max_rotation_rad": 0.00015986234320870953,
+        "peak_pad_mean_pa": 13334.266191725615
+      }
+    }
+  },
+  {
+    "scene": {
+      "mass_kg": 0.12,
+      "friction": 0.5,
+      "com_x_m": 0.0,
+      "external_torque_y_nm": -0.010043999999999999
+    },
+    "family": "external_couple",
+    "level_n": 1.25,
+    "rates_hz": {
+      "960": {
+        "held": true,
+        "max_displacement_m": 4.7400294091670965e-05,
+        "max_rotation_rad": 0.0008116575307320441,
+        "peak_pad_mean_pa": 10773.308045110742
+      },
+      "1920": {
+        "held": true,
+        "max_displacement_m": 4.154419018837498e-05,
+        "max_rotation_rad": 0.0004395508664735122,
+        "peak_pad_mean_pa": 10529.696935378706
+      },
+      "3840": {
+        "held": true,
+        "max_displacement_m": 4.232823199217852e-05,
+        "max_rotation_rad": 0.00044695576701250453,
+        "peak_pad_mean_pa": 10579.943317196155
+      }
+    }
+  },
+  {
+    "scene": {
+      "mass_kg": 0.12,
+      "friction": 0.5,
+      "com_x_m": 0.0,
+      "external_torque_y_nm": -0.010043999999999999
+    },
+    "family": "external_couple",
+    "level_n": 1.6,
+    "rates_hz": {
+      "960": {
+        "held": true,
+        "max_displacement_m": 2.5397745888634275e-05,
+        "max_rotation_rad": 0.0006999453865346409,
+        "peak_pad_mean_pa": 13528.483622573083
+      },
+      "1920": {
+        "held": true,
+        "max_displacement_m": 2.098379963515489e-05,
+        "max_rotation_rad": 0.00015530409585525853,
+        "peak_pad_mean_pa": 13334.240676993937
+      },
+      "3840": {
+        "held": true,
+        "max_displacement_m": 2.186102155216036e-05,
+        "max_rotation_rad": 0.00022487432449682572,
+        "peak_pad_mean_pa": 13372.412308025388
+      }
+    }
+  },
+  {
+    "scene": {
+      "mass_kg": 0.12,
+      "friction": 0.5,
+      "com_x_m": 0.0,
+      "external_torque_y_nm": 0.010043999999999999
+    },
+    "family": "external_couple",
+    "level_n": 1.25,
+    "rates_hz": {
+      "960": {
+        "held": true,
+        "max_displacement_m": 4.564996582804469e-05,
+        "max_rotation_rad": 0.00045621543793291524,
+        "peak_pad_mean_pa": 10545.638618703746
+      },
+      "1920": {
+        "held": true,
+        "max_displacement_m": 4.154419018837475e-05,
+        "max_rotation_rad": 0.00043955086647351065,
+        "peak_pad_mean_pa": 10529.696935378704
+      },
+      "3840": {
+        "held": true,
+        "max_displacement_m": 4.2003584744644054e-05,
+        "max_rotation_rad": 0.00047495440735285076,
+        "peak_pad_mean_pa": 10998.658486862876
+      }
+    }
+  },
+  {
+    "scene": {
+      "mass_kg": 0.12,
+      "friction": 0.5,
+      "com_x_m": 0.0,
+      "external_torque_y_nm": 0.010043999999999999
+    },
+    "family": "external_couple",
+    "level_n": 1.6,
+    "rates_hz": {
+      "960": {
+        "held": true,
+        "max_displacement_m": 2.8784367150138546e-05,
+        "max_rotation_rad": 0.000657038247732807,
+        "peak_pad_mean_pa": 13588.085936109444
+      },
+      "1920": {
+        "held": true,
+        "max_displacement_m": 2.0983799635154877e-05,
+        "max_rotation_rad": 0.00015530409585526013,
+        "peak_pad_mean_pa": 13334.240676993939
+      },
+      "3840": {
+        "held": true,
+        "max_displacement_m": 2.256351690085758e-05,
+        "max_rotation_rad": 0.0002316033195167728,
+        "peak_pad_mean_pa": 13590.892677387132
+      }
+    }
+  }
+]

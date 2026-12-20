@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "tactile-spade"
 version = "1.0.0"
 description = "Tactile-SPADE: Scalable Egocentric Vision-to-Force Ingestion, Kineto-Static URDF Retargeting, Generative Sim-to-Real Bridging, and Closed-Loop Tactile Self-Play Environment Design"
-readme = "spec.md"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.26.0,<3.0.0",
@@ -22,6 +22,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+continual = ["mujoco==3.3.7"]
+hand = ["mujoco==3.3.7", "diffusers==0.36.0", "accelerate==1.12.0", "safetensors>=0.5", "torch>=2.5"]
 dev = [
     "pytest>=8.0.0",
 ]
@@ -31,6 +33,8 @@ full = [
 ]
 
 [project.scripts]
+tactego-continual = "tactile_spade.continual.run:main"
+tactego-hand = "tactile_spade.hand.__main__:main"
 tactile-spade = "tactile_spade.cli:main"
 
 [tool.hatch.build.targets.wheel]
@@ -38,5 +42,8 @@ packages = ["src/tactile_spade"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 addopts = "-q"
+
+[tool.hatch.build.targets.wheel.force-include]
+"contact_task_designer.py" = "contact_task_designer.py"

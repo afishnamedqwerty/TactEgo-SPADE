@@ -1,0 +1,744 @@
+{
+  "frozen": {
+    "arm": "frozen",
+    "seed": 7,
+    "development_success": [
+      0.6666666666666666,
+      0.6666666666666666,
+      1.0,
+      1.0
+    ],
+    "physics_ticks": 23040,
+    "distinct_training_rollouts": 42,
+    "seconds": 19.475218320963904,
+    "promotion": false,
+    "audit_means": {
+      "pressure_mae_pa": 4173.7902932102115,
+      "force_mae_n": 0.19680629975209396,
+      "moment_mae_nm": 0.001726117004117401
+    },
+    "delta_mae_pa": 261.3875179270029,
+    "brier": 0.14556944057672805,
+    "selected": [
+      [
+        "surface_change",
+        0.94
+      ],
+      [
+        "external_couple",
+        0.76
+      ],
+      [
+        "external_couple",
+        0.85
+      ]
+    ],
+    "progress": [
+      {
+        "helped": 1,
+        "harmed": 0,
+        "signed_gap": 0.5,
+        "gain": 0.0,
+        "blind_rate": 0.0
+      },
+      {
+        "helped": 0,
+        "harmed": 1,
+        "signed_gap": -0.5,
+        "gain": 0.0,
+        "blind_rate": 1.0
+      },
+      {
+        "helped": 0,
+        "harmed": 0,
+        "signed_gap": 0.0,
+        "gain": 0.0,
+        "blind_rate": 1.0
+      }
+    ],
+    "development_actions": [
+      2,
+      2,
+      4,
+      4
+    ]
+  },
+  "guided": {
+    "arm": "guided",
+    "seed": 7,
+    "development_success": [
+      0.6666666666666666,
+      0.6666666666666666,
+      1.0,
+      1.0
+    ],
+    "physics_ticks": 23040,
+    "distinct_training_rollouts": 42,
+    "seconds": 17.625823135953397,
+    "promotion": false,
+    "audit_means": {
+      "pressure_mae_pa": 4033.137219842124,
+      "force_mae_n": 0.17568909954335277,
+      "moment_mae_nm": 0.0017280750609723109
+    },
+    "delta_mae_pa": 826.2950722122187,
+    "brier": 0.1422493992398687,
+    "selected": [
+      [
+        "centered_ballast",
+        0.94
+      ],
+      [
+        "surface_change",
+        0.76
+      ],
+      [
+        "eccentric_ballast",
+        0.85
+      ]
+    ],
+    "progress": [
+      {
+        "helped": 1,
+        "harmed": 0,
+        "signed_gap": 0.5,
+        "gain": 0.0,
+        "blind_rate": 0.0
+      },
+      {
+        "helped": 0,
+        "harmed": 1,
+        "signed_gap": -0.5,
+        "gain": 0.0,
+        "blind_rate": 0.5
+      },
+      {
+        "helped": 0,
+        "harmed": 0,
+        "signed_gap": 0.0,
+        "gain": 0.0,
+        "blind_rate": 1.0
+      }
+    ],
+    "development_actions": [
+      2,
+      2,
+      4,
+      4
+    ],
+    "interventions": [
+      {
+        "scenario": "5daedc19037d514b8c133425dceb8896e0dff3790ae47d7f9028c3769e81a247",
+        "family": "centered_ballast",
+        "predicted_success": [
+          0.3857894837856293,
+          0.7815470099449158
+        ],
+        "held": [
+          false,
+          true
+        ],
+        "measured_delta_pa": 3026.715713107953,
+        "predicted_delta_pa": 5495.37646484375,
+        "pressure_mae_pa": 4756.816441351517,
+        "force_mae_n": 0.3173853931524183,
+        "moment_mae_nm": 0.0005314564821008683
+      },
+      {
+        "scenario": "329cf3e58d351bcbe4de3f72af968d27c37fcd81e5ebf8c579bae61ac2adae6c",
+        "family": "surface_change",
+        "predicted_success": [
+          0.6462501883506775,
+          0.8116205334663391
+        ],
+        "held": [
+          false,
+          true
+        ],
+        "measured_delta_pa": 2425.0408663930248,
+        "predicted_delta_pa": 3046.0009765625,
+        "pressure_mae_pa": 5183.362944903237,
+        "force_mae_n": 0.29411783108648837,
+        "moment_mae_nm": 0.002595067226119845
+      },
+      {
+        "scenario": "a5c6ac255ac3530b9ae11ed3b70cb6ead45a9f026580eb4fbc1c3e37e9cce193",
+        "family": "eccentric_ballast",
+        "predicted_success": [
+          0.6525036692619324,
+          0.8101824522018433
+        ],
+        "held": [
+          true,
+          true
+        ],
+        "measured_delta_pa": 2916.7016699912165,
+        "predicted_delta_pa": 2944.0556640625,
+        "pressure_mae_pa": 3567.523421558976,
+        "force_mae_n": 0.09720517750140402,
+        "moment_mae_nm": 0.0006687132668030391
+      },
+      {
+        "scenario": "36fcd3ac155fa8bf495fab97b17e3503f8252a7a6a98131a96055a6ea5ef14e8",
+        "family": "eccentric_ballast",
+        "predicted_success": [
+          0.5619860887527466,
+          0.803872287273407
+        ],
+        "held": [
+          true,
+          true
+        ],
+        "measured_delta_pa": 2916.6807595415175,
+        "predicted_delta_pa": 3856.30859375,
+        "pressure_mae_pa": 3449.06074891562,
+        "force_mae_n": 0.1194904012427605,
+        "moment_mae_nm": 0.0006822202555388108
+      },
+      {
+        "scenario": "67ff932078922826a205d8113f7635f097d104b1899d8992af9dfba3cc3fa82f",
+        "family": "external_couple",
+        "predicted_success": [
+          0.5767889618873596,
+          0.8053317666053772
+        ],
+        "held": [
+          true,
+          true
+        ],
+        "measured_delta_pa": 2916.6847980125112,
+        "predicted_delta_pa": 3798.064453125,
+        "pressure_mae_pa": 3294.515763274212,
+        "force_mae_n": 0.11163088868970565,
+        "moment_mae_nm": 0.0030091405402183596
+      },
+      {
+        "scenario": "4bcd4789c8888eb8643369740db771eb3f5502b6fc7d9e06a912145b4f688c70",
+        "family": "external_couple",
+        "predicted_success": [
+          0.645258367061615,
+          0.8080544471740723
+        ],
+        "held": [
+          false,
+          true
+        ],
+        "measured_delta_pa": 2916.872068274215,
+        "predicted_delta_pa": 2936.66015625,
+        "pressure_mae_pa": 3947.543999049182,
+        "force_mae_n": 0.1143049055873397,
+        "moment_mae_nm": 0.002881852595052943
+      }
+    ],
+    "manifest": {
+      "schema": "pinch_v1",
+      "arm": "guided",
+      "rounds": 3,
+      "pairs": 2,
+      "seed": 7,
+      "urdf_hash": "bedc5cb23a804f6eabf6571757dd9a82bb8c63eae85c6f72c40002f1c5824bde",
+      "joints": [
+        "left_in",
+        "right_in"
+      ],
+      "engine": "3.3.7",
+      "solver": "MuJoCo Newton elliptic condim=3 Euler",
+      "dt": 0.0010416666666666667,
+      "steps_per_command": 32,
+      "skin": "uncalibrated bilinear normal force / lumped area",
+      "camera": "orthographic_v1",
+      "policy_levels_n": [
+        0.9,
+        1.1,
+        1.25,
+        1.42,
+        1.6,
+        1.8
+      ],
+      "training_scope": "fixture_only",
+      "hardware_eligible": false
+    },
+    "audit_verdicts": [
+      {
+        "task": {
+          "scene": {
+            "mass_kg": 0.15412844036697246,
+            "friction": 0.5,
+            "com_x_m": 0.0,
+            "external_torque_y_nm": 0.0
+          },
+          "seed": 2000007,
+          "goal": "withdraw_and_hold_v1"
+        },
+        "level": 2,
+        "verdict": {
+          "success": false,
+          "event": "lost_pose",
+          "drop_m": 0.016885697795835198,
+          "peak_pad_mean_pa": 46495.14463361144,
+          "peak_vertex_pa": 58904.47590859655,
+          "max_force_residual_n": 2.6433555454093664e-15,
+          "max_moment_residual_nm": 4.163998926221114e-17,
+          "max_raster_moment_error_nm": 4.6393719145264066e-17
+        },
+        "withdrawal_tick": 57
+      },
+      {
+        "task": {
+          "scene": {
+            "mass_kg": 0.15412844036697246,
+            "friction": 0.5,
+            "com_x_m": 0.0,
+            "external_torque_y_nm": 0.0
+          },
+          "seed": 2000007,
+          "goal": "withdraw_and_hold_v1"
+        },
+        "level": 4,
+        "verdict": {
+          "success": true,
+          "event": "hold",
+          "drop_m": 2.6501598936314423e-05,
+          "peak_pad_mean_pa": 13334.050179018977,
+          "peak_vertex_pa": 13334.050179019005,
+          "max_force_residual_n": 6.661338147750939e-16,
+          "max_moment_residual_nm": 1.4748782761129806e-17,
+          "max_raster_moment_error_nm": 1.2456534602711219e-17
+        },
+        "withdrawal_tick": 57
+      },
+      {
+        "task": {
+          "scene": {
+            "mass_kg": 0.12,
+            "friction": 0.3892857142857143,
+            "com_x_m": 0.0,
+            "external_torque_y_nm": 0.0
+          },
+          "seed": 2000007,
+          "goal": "withdraw_and_hold_v1"
+        },
+        "level": 2,
+        "verdict": {
+          "success": false,
+          "event": "lost_pose",
+          "drop_m": 0.016916563935972313,
+          "peak_pad_mean_pa": 45049.270566366366,
+          "peak_vertex_pa": 98652.15855685108,
+          "max_force_residual_n": 2.0947646245608724e-15,
+          "max_moment_residual_nm": 4.8576166927799673e-17,
+          "max_raster_moment_error_nm": 4.8603708368667733e-17
+        },
+        "withdrawal_tick": 57
+      },
+      {
+        "task": {
+          "scene": {
+            "mass_kg": 0.12,
+            "friction": 0.3892857142857143,
+            "com_x_m": 0.0,
+            "external_torque_y_nm": 0.0
+          },
+          "seed": 2000007,
+          "goal": "withdraw_and_hold_v1"
+        },
+        "level": 4,
+        "verdict": {
+          "success": true,
+          "event": "hold",
+          "drop_m": 2.2055242472126434e-05,
+          "peak_pad_mean_pa": 13334.036062441752,
+          "peak_vertex_pa": 13334.036062441894,
+          "max_force_residual_n": 2.220852625064995e-16,
+          "max_moment_residual_nm": 9.55719977307146e-18,
+          "max_raster_moment_error_nm": 1.1275702593849246e-17
+        },
+        "withdrawal_tick": 57
+      },
+      {
+        "task": {
+          "scene": {
+            "mass_kg": 0.12,
+            "friction": 0.5,
+            "com_x_m": 0.008532110091743119,
+            "external_torque_y_nm": 0.0
+          },
+          "seed": 2000007,
+          "goal": "withdraw_and_hold_v1"
+        },
+        "level": 2,
+        "verdict": {
+          "success": true,
+          "event": "hold",
+          "drop_m": 4.284941743848836e-05,
+          "peak_pad_mean_pa": 10509.173163209416,
+          "peak_vertex_pa": 41278.281347102085,
+          "max_force_residual_n": 7.289304218482147e-16,
+          "max_moment_residual_nm": 1.9124680467500455e-17,
+          "max_raster_moment_error_nm": 4.731039512707649e-17
+        },
+        "withdrawal_tick": 57
+      },
+      {
+        "task": {
+          "scene": {
+            "mass_kg": 0.12,
+            "friction": 0.5,
+            "com_x_m": 0.008532110091743119,
+            "external_torque_y_nm": 0.0
+          },
+          "seed": 2000007,
+          "goal": "withdraw_and_hold_v1"
+        },
+        "level": 4,
+        "verdict": {
+          "success": true,
+          "event": "hold",
+          "drop_m": 2.7945868539517106e-05,
+          "peak_pad_mean_pa": 13523.532016211959,
+          "peak_vertex_pa": 53579.46088592871,
+          "max_force_residual_n": 7.735269175731813e-16,
+          "max_moment_residual_nm": 1.203564757014865e-17,
+          "max_raster_moment_error_nm": 3.9322923198125416e-17
+        },
+        "withdrawal_tick": 57
+      },
+      {
+        "task": {
+          "scene": {
+            "mass_kg": 0.12,
+            "friction": 0.5,
+            "com_x_m": -0.008532110091743119,
+            "external_torque_y_nm": 0.0
+          },
+          "seed": 2000007,
+          "goal": "withdraw_and_hold_v1"
+        },
+        "level": 2,
+        "verdict": {
+          "success": true,
+          "event": "hold",
+          "drop_m": 4.290180761033122e-05,
+          "peak_pad_mean_pa": 10509.783464702063,
+          "peak_vertex_pa": 41293.5153449676,
+          "max_force_residual_n": 6.930254210166859e-16,
+          "max_moment_residual_nm": 1.9012866431224136e-17,
+          "max_raster_moment_error_nm": 4.5171075179734253e-17
+        },
+        "withdrawal_tick": 57
+      },
+      {
+        "task": {
+          "scene": {
+            "mass_kg": 0.12,
+            "friction": 0.5,
+            "com_x_m": -0.008532110091743119,
+            "external_torque_y_nm": 0.0
+          },
+          "seed": 2000007,
+          "goal": "withdraw_and_hold_v1"
+        },
+        "level": 4,
+        "verdict": {
+          "success": true,
+          "event": "hold",
+          "drop_m": 2.6276856312924703e-05,
+          "peak_pad_mean_pa": 13532.295780807799,
+          "peak_vertex_pa": 52979.23898197218,
+          "max_force_residual_n": 7.757956661222156e-16,
+          "max_moment_residual_nm": 1.5246018444179344e-17,
+          "max_raster_moment_error_nm": 3.990644661785249e-17
+        },
+        "withdrawal_tick": 57
+      },
+      {
+        "task": {
+          "scene": {
+            "mass_kg": 0.12,
+            "friction": 0.5,
+            "com_x_m": 0.0,
+            "external_torque_y_nm": -0.010043999999999999
+          },
+          "seed": 2000007,
+          "goal": "withdraw_and_hold_v1"
+        },
+        "level": 2,
+        "verdict": {
+          "success": true,
+          "event": "hold",
+          "drop_m": 4.905486897549713e-05,
+          "peak_pad_mean_pa": 10771.680368495336,
+          "peak_vertex_pa": 41434.66231222652,
+          "max_force_residual_n": 7.071243350674439e-16,
+          "max_moment_residual_nm": 1.6155822801468345e-17,
+          "max_raster_moment_error_nm": 2.7920521617095434e-17
+        },
+        "withdrawal_tick": 57
+      },
+      {
+        "task": {
+          "scene": {
+            "mass_kg": 0.12,
+            "friction": 0.5,
+            "com_x_m": 0.0,
+            "external_torque_y_nm": -0.010043999999999999
+          },
+          "seed": 2000007,
+          "goal": "withdraw_and_hold_v1"
+        },
+        "level": 4,
+        "verdict": {
+          "success": true,
+          "event": "hold",
+          "drop_m": 2.612948361690167e-05,
+          "peak_pad_mean_pa": 13488.374319343808,
+          "peak_vertex_pa": 53052.24332905817,
+          "max_force_residual_n": 8.151704396217865e-16,
+          "max_moment_residual_nm": 1.1257613598330535e-17,
+          "max_raster_moment_error_nm": 3.17449137975903e-17
+        },
+        "withdrawal_tick": 57
+      },
+      {
+        "task": {
+          "scene": {
+            "mass_kg": 0.12,
+            "friction": 0.5,
+            "com_x_m": 0.0,
+            "external_torque_y_nm": 0.010043999999999999
+          },
+          "seed": 2000007,
+          "goal": "withdraw_and_hold_v1"
+        },
+        "level": 2,
+        "verdict": {
+          "success": false,
+          "event": "mean_overload",
+          "drop_m": 0.00012343382052734629,
+          "peak_pad_mean_pa": 16940.296084896978,
+          "peak_vertex_pa": 43821.771938982136,
+          "max_force_residual_n": 1.0183210596445757e-15,
+          "max_moment_residual_nm": 9.266957986017211e-18,
+          "max_raster_moment_error_nm": 2.086293479409061e-17
+        },
+        "withdrawal_tick": 57
+      },
+      {
+        "task": {
+          "scene": {
+            "mass_kg": 0.12,
+            "friction": 0.5,
+            "com_x_m": 0.0,
+            "external_torque_y_nm": 0.010043999999999999
+          },
+          "seed": 2000007,
+          "goal": "withdraw_and_hold_v1"
+        },
+        "level": 4,
+        "verdict": {
+          "success": true,
+          "event": "hold",
+          "drop_m": 2.9114097468433314e-05,
+          "peak_pad_mean_pa": 13560.835886340072,
+          "peak_vertex_pa": 54243.34354536028,
+          "max_force_residual_n": 6.811705780393848e-16,
+          "max_moment_residual_nm": 6.960108393884596e-18,
+          "max_raster_moment_error_nm": 2.777949399055576e-17
+        },
+        "withdrawal_tick": 57
+      }
+    ]
+  },
+  "regret": {
+    "arm": "regret",
+    "seed": 7,
+    "development_success": [
+      0.6666666666666666,
+      0.6666666666666666,
+      1.0,
+      1.0
+    ],
+    "physics_ticks": 23040,
+    "distinct_training_rollouts": 42,
+    "seconds": 18.425218883960042,
+    "promotion": false,
+    "audit_means": {
+      "pressure_mae_pa": 4059.8071080111913,
+      "force_mae_n": 0.18641091159441048,
+      "moment_mae_nm": 0.0018073098959245635
+    },
+    "delta_mae_pa": 268.595283121332,
+    "brier": 0.150471046522665,
+    "selected": [
+      [
+        "centered_ballast",
+        0.94
+      ],
+      [
+        "eccentric_ballast",
+        0.76
+      ],
+      [
+        "eccentric_ballast",
+        0.85
+      ]
+    ],
+    "progress": [
+      {
+        "helped": 1,
+        "harmed": 0,
+        "signed_gap": 0.5,
+        "gain": 0.0,
+        "blind_rate": 0.0
+      },
+      {
+        "helped": 0,
+        "harmed": 1,
+        "signed_gap": -0.5,
+        "gain": 0.0,
+        "blind_rate": 1.0
+      },
+      {
+        "helped": 0,
+        "harmed": 0,
+        "signed_gap": 0.0,
+        "gain": 0.0,
+        "blind_rate": 1.0
+      }
+    ],
+    "development_actions": [
+      2,
+      2,
+      4,
+      4
+    ]
+  },
+  "stratified": {
+    "arm": "stratified",
+    "seed": 7,
+    "development_success": [
+      0.6666666666666666,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.6666666666666666
+    ],
+    "physics_ticks": 23040,
+    "distinct_training_rollouts": 45,
+    "seconds": 18.179496127995662,
+    "promotion": false,
+    "audit_means": {
+      "pressure_mae_pa": 4200.728113189719,
+      "force_mae_n": 0.1790469346103621,
+      "moment_mae_nm": 0.0020066071875941356
+    },
+    "delta_mae_pa": 1368.9887005742396,
+    "brier": 0.21895671168577832,
+    "selected": [
+      [
+        "eccentric_ballast",
+        0.85
+      ],
+      [
+        "centered_ballast",
+        0.85
+      ],
+      [
+        "external_couple",
+        0.85
+      ]
+    ],
+    "progress": [
+      {
+        "helped": 0,
+        "harmed": 0,
+        "signed_gap": 0.0,
+        "gain": 0.0,
+        "blind_rate": 1.0
+      },
+      {
+        "helped": 0,
+        "harmed": 0,
+        "signed_gap": 0.0,
+        "gain": 0.0,
+        "blind_rate": 0.0
+      },
+      {
+        "helped": 0,
+        "harmed": 0,
+        "signed_gap": 0.0,
+        "gain": 0.0,
+        "blind_rate": 0.5
+      }
+    ],
+    "development_actions": [
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "uniform": {
+    "arm": "uniform",
+    "seed": 7,
+    "development_success": [
+      0.6666666666666666,
+      0.6666666666666666,
+      1.0,
+      1.0
+    ],
+    "physics_ticks": 23040,
+    "distinct_training_rollouts": 42,
+    "seconds": 19.40783092903439,
+    "promotion": false,
+    "audit_means": {
+      "pressure_mae_pa": 4033.137219842124,
+      "force_mae_n": 0.17568909954335277,
+      "moment_mae_nm": 0.0017280750609723109
+    },
+    "delta_mae_pa": 826.2950722122187,
+    "brier": 0.1422493992398687,
+    "selected": [
+      [
+        "centered_ballast",
+        0.94
+      ],
+      [
+        "surface_change",
+        0.76
+      ],
+      [
+        "eccentric_ballast",
+        0.85
+      ]
+    ],
+    "progress": [
+      {
+        "helped": 1,
+        "harmed": 0,
+        "signed_gap": 0.5,
+        "gain": 0.0,
+        "blind_rate": 0.0
+      },
+      {
+        "helped": 0,
+        "harmed": 1,
+        "signed_gap": -0.5,
+        "gain": 0.0,
+        "blind_rate": 0.5
+      },
+      {
+        "helped": 0,
+        "harmed": 0,
+        "signed_gap": 0.0,
+        "gain": 0.0,
+        "blind_rate": 1.0
+      }
+    ],
+    "development_actions": [
+      2,
+      2,
+      4,
+      4
+    ]
+  }
+}

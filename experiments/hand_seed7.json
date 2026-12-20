@@ -1,0 +1,821 @@
+{
+  "note": "Generated session. Reduced random-weight Cosmos architecture. In-sample engineering check only.",
+  "configuration": {
+    "schema": "hand-1",
+    "branches": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "video": "a489858ea9c1586e702593338c95ef384db8b40420d45f00e61b9b2116e2d52c",
+    "mocap": "fab010947150feb7a66da326cb8bb33ec6f945ab342cc61ab8a7592f7eb5601c",
+    "urdf": "6754896fef5a0e40f41dc2ebe9a8a16982645233ab3f2929506a9d742bf8d5fd",
+    "capture": "0f5680c4f50b27ea715bc385fb6414a6f9f5af7d7f19a0fc97fa1a7a9cf7da2c",
+    "fixture": true,
+    "human_prior": "relative_sidecar",
+    "pressure": "simulated_point_force_over_nominal_area",
+    "engine": "3.3.7",
+    "names": [
+      "wrist_tx",
+      "wrist_ty",
+      "wrist_tz",
+      "wrist_rx",
+      "wrist_ry",
+      "wrist_rz",
+      "index_mcp_abd",
+      "index_mcp_flex",
+      "index_pip_flex",
+      "index_dip_flex",
+      "middle_mcp_abd",
+      "middle_mcp_flex",
+      "middle_pip_flex",
+      "middle_dip_flex",
+      "ring_mcp_abd",
+      "ring_mcp_flex",
+      "ring_pip_flex",
+      "ring_dip_flex",
+      "thumb_cmc_rot",
+      "thumb_cmc_abd",
+      "thumb_mcp_flex",
+      "thumb_ip_flex"
+    ],
+    "pads": [
+      "index_tip_pad",
+      "index_distal_pad",
+      "index_middle_pad",
+      "middle_tip_pad",
+      "middle_distal_pad",
+      "middle_middle_pad",
+      "ring_tip_pad",
+      "ring_distal_pad",
+      "ring_middle_pad",
+      "thumb_tip_pad",
+      "thumb_distal_pad",
+      "thumb_prox_pad",
+      "index_prox_pad",
+      "palm_thenar_pad",
+      "palm_central_pad",
+      "palm_hypothenar_pad"
+    ],
+    "fps": 30,
+    "physics_hz": 960,
+    "max_marker_error_m": 8.902267802856084e-08,
+    "hardware_eligible": false
+  },
+  "revised": {
+    "training": {
+      "base": "random-cosmos-smoke-v2",
+      "steps": 240,
+      "seed": 7,
+      "urdf": "6754896fef5a0e40f41dc2ebe9a8a16982645233ab3f2929506a9d742bf8d5fd",
+      "last_step": {
+        "loss": 0.2390245795249939,
+        "gradient_norm": 0.9324101209640503,
+        "start": 11,
+        "horizon": 12
+      },
+      "trainable": 1516209
+    },
+    "forecast": {
+      "q": [
+        12,
+        22
+      ],
+      "qd": [
+        12,
+        22
+      ],
+      "effort": [
+        12,
+        22
+      ],
+      "task_axis": [
+        12,
+        1
+      ],
+      "wrench": [
+        12,
+        6
+      ],
+      "vertex_force": [
+        12,
+        8,
+        3
+      ],
+      "pressure": [
+        12,
+        1024
+      ],
+      "peak": [
+        12,
+        1024
+      ],
+      "taxel_force": [
+        12,
+        1024,
+        3
+      ],
+      "anchor": [
+        12,
+        1024,
+        3
+      ],
+      "contact_score": [
+        12,
+        1024
+      ],
+      "graph_n": [
+        12,
+        1024,
+        8
+      ]
+    },
+    "loop": {
+      "development": [
+        {
+          "press": false,
+          "release": true,
+          "turn": false
+        },
+        {
+          "press": false,
+          "release": true,
+          "turn": false
+        },
+        {
+          "press": false,
+          "release": true,
+          "turn": true
+        },
+        {
+          "press": true,
+          "release": false,
+          "turn": true
+        }
+      ],
+      "memory": {
+        "press0": {
+          "visits": 1,
+          "regret": 1,
+          "progress": 0
+        },
+        "release1": {
+          "visits": 1,
+          "regret": 1,
+          "progress": 0
+        },
+        "turn1": {
+          "visits": 3,
+          "regret": 0,
+          "progress": 0
+        },
+        "release0": {
+          "visits": 2,
+          "regret": 1,
+          "progress": -1
+        },
+        "press1": {
+          "visits": 1,
+          "regret": 1,
+          "progress": 1
+        }
+      },
+      "promoted": false
+    }
+  },
+  "restart": {
+    "development": [
+      {
+        "press": true,
+        "release": false,
+        "turn": true
+      },
+      {
+        "press": true,
+        "release": true,
+        "turn": true
+      }
+    ],
+    "memory": {
+      "press0": {
+        "visits": 1,
+        "regret": 1,
+        "progress": 0
+      },
+      "release1": {
+        "visits": 2,
+        "regret": 1,
+        "progress": 1
+      },
+      "turn1": {
+        "visits": 4,
+        "regret": 1,
+        "progress": 0
+      },
+      "release0": {
+        "visits": 2,
+        "regret": 1,
+        "progress": -1
+      },
+      "press1": {
+        "visits": 1,
+        "regret": 1,
+        "progress": 1
+      }
+    },
+    "promoted": false
+  },
+  "first_audit": {
+    "seed": 7,
+    "sampling_steps": 8,
+    "source": "0f5680c4f50b27ea715bc385fb6414a6f9f5af7d7f19a0fc97fa1a7a9cf7da2c",
+    "urdf": "6754896fef5a0e40f41dc2ebe9a8a16982645233ab3f2929506a9d742bf8d5fd",
+    "base": "random-cosmos-smoke-v1",
+    "paired": [
+      {
+        "scene": {
+          "task": "press",
+          "stiffness": 72.0,
+          "gap_m": 0.0006,
+          "friction": 0.67
+        },
+        "branches": [
+          {
+            "mode": 0,
+            "verdict": {
+              "success": true,
+              "peak_force_n": 0.5645689002674122,
+              "max_travel_m": 0.007746614236052978,
+              "final_travel_m": 0.0056792563626389195,
+              "max_closure": 0.0,
+              "peak_taxel_pa": 101870.0546875,
+              "contact_points": 485
+            },
+            "metrics": {
+              "pressure_mae_pa": 40143.91015625,
+              "loaded_mae_pa": 76478.0234375,
+              "loaded_count": 12,
+              "zero_baseline_pa": 74.91455078125,
+              "contact_iou": 0.000767341927562922,
+              "peak_error_pa": 745276.3125,
+              "force_mae_n": 1.081302507567347,
+              "moment_mae_nm": 0.014384364083454651,
+              "vertex_mae_n": 0.3153909057216359,
+              "closure_mae_n": 1.1949957609176636,
+              "position_mae_m": 2.1303016267705073,
+              "effort_mae_n": 36.64205011540298,
+              "position_mae_rad": 1.2529607797557394,
+              "effort_mae_nm": 2.0597740902199715
+            },
+            "predicted_endpoint_m": -0.09632066637277603,
+            "actual_endpoint_m": 0.005571852665387716
+          },
+          {
+            "mode": 2,
+            "verdict": {
+              "success": false,
+              "peak_force_n": 0.6868005064780033,
+              "max_travel_m": 0.007746614236052978,
+              "final_travel_m": -0.00031033414162441055,
+              "max_closure": 0.0,
+              "peak_taxel_pa": 113613.53125,
+              "contact_points": 374
+            },
+            "metrics": {
+              "pressure_mae_pa": 40156.90234375,
+              "loaded_mae_pa": 53016.96875,
+              "loaded_count": 10,
+              "zero_baseline_pa": 50.388885498046875,
+              "contact_iou": 0.0003068896731624981,
+              "peak_error_pa": 732422.25,
+              "force_mae_n": 1.065022701680024,
+              "moment_mae_nm": 0.014429798141618492,
+              "vertex_mae_n": 0.3177443419963568,
+              "closure_mae_n": 1.1949787139892578,
+              "position_mae_m": 2.1318504492265338,
+              "effort_mae_n": 36.63093540232265,
+              "position_mae_rad": 1.252429843342113,
+              "effort_mae_nm": 2.05821749816201
+            },
+            "predicted_endpoint_m": -0.09631728380918503,
+            "actual_endpoint_m": -0.00017519797457419
+          }
+        ],
+        "predicted_change_m": 3.382563591003418e-06,
+        "actual_change_m": -0.005747050639961906
+      },
+      {
+        "scene": {
+          "task": "release",
+          "stiffness": 72.0,
+          "gap_m": 0.0006,
+          "friction": 0.67
+        },
+        "branches": [
+          {
+            "mode": 0,
+            "verdict": {
+              "success": false,
+              "peak_force_n": 0.5645689002674122,
+              "max_travel_m": 0.007746614236052978,
+              "final_travel_m": 0.0056792563626389195,
+              "max_closure": 0.0,
+              "peak_taxel_pa": 101870.0546875,
+              "contact_points": 485
+            },
+            "metrics": {
+              "pressure_mae_pa": 40217.19921875,
+              "loaded_mae_pa": 76483.3125,
+              "loaded_count": 12,
+              "zero_baseline_pa": 74.91455078125,
+              "contact_iou": 0.000765579543714592,
+              "peak_error_pa": 745897.5625,
+              "force_mae_n": 1.0823476056816919,
+              "moment_mae_nm": 0.014353673150809904,
+              "vertex_mae_n": 0.31531218626956065,
+              "closure_mae_n": 1.193655252456665,
+              "position_mae_m": 2.1379733824055833,
+              "effort_mae_n": 36.701327457828434,
+              "position_mae_rad": 1.2534276307740633,
+              "effort_mae_nm": 2.050748317548397
+            },
+            "predicted_endpoint_m": -0.0960731953382492,
+            "actual_endpoint_m": 0.005571852665387716
+          },
+          {
+            "mode": 2,
+            "verdict": {
+              "success": true,
+              "peak_force_n": 0.6868005064780033,
+              "max_travel_m": 0.007746614236052978,
+              "final_travel_m": -0.00031033414162441055,
+              "max_closure": 0.0,
+              "peak_taxel_pa": 113613.53125,
+              "contact_points": 374
+            },
+            "metrics": {
+              "pressure_mae_pa": 40230.265625,
+              "loaded_mae_pa": 52993.91796875,
+              "loaded_count": 10,
+              "zero_baseline_pa": 50.388885498046875,
+              "contact_iou": 0.00030613806826878924,
+              "peak_error_pa": 733043.5,
+              "force_mae_n": 1.0660694469935623,
+              "moment_mae_nm": 0.014399190953224783,
+              "vertex_mae_n": 0.31762887723473643,
+              "closure_mae_n": 1.1936463117599487,
+              "position_mae_m": 2.1395269082475723,
+              "effort_mae_n": 36.690209413510736,
+              "position_mae_rad": 1.2528999391214752,
+              "effort_mae_nm": 2.049212794600463
+            },
+            "predicted_endpoint_m": -0.0960695743560791,
+            "actual_endpoint_m": -0.00017519797457419
+          }
+        ],
+        "predicted_change_m": 3.6209821701049805e-06,
+        "actual_change_m": -0.005747050639961906
+      },
+      {
+        "scene": {
+          "task": "turn",
+          "stiffness": 72.0,
+          "gap_m": 0.0006,
+          "friction": 0.67
+        },
+        "branches": [
+          {
+            "mode": 0,
+            "verdict": {
+              "success": true,
+              "peak_force_n": 0.6399123410881323,
+              "max_travel_m": 0.007220773719444803,
+              "final_travel_m": 0.005493415615537743,
+              "max_closure": 6.938893903907228e-18,
+              "peak_taxel_pa": 109624.78125,
+              "contact_points": 485
+            },
+            "metrics": {
+              "pressure_mae_pa": 40868.26171875,
+              "loaded_mae_pa": 79414.3125,
+              "loaded_count": 12,
+              "zero_baseline_pa": 79.49192810058594,
+              "contact_iou": 0.0007576905591756327,
+              "peak_error_pa": 740534.125,
+              "force_mae_n": 1.0931475580590677,
+              "moment_mae_nm": 0.014235088146724315,
+              "vertex_mae_n": 0.31554294810754396,
+              "closure_mae_n": 1.1847140789031982,
+              "position_mae_m": 2.138940686736053,
+              "effort_mae_n": 36.59913276476811,
+              "position_mae_rad": 1.2750349908287086,
+              "effort_mae_nm": 2.0439775367105235
+            },
+            "predicted_endpoint_m": -0.0037192420568317175,
+            "actual_endpoint_m": 0.00543126287774509
+          },
+          {
+            "mode": 2,
+            "verdict": {
+              "success": false,
+              "peak_force_n": 0.6826059610179401,
+              "max_travel_m": 0.007220773719444803,
+              "final_travel_m": -0.00024309080458358956,
+              "max_closure": 6.938893903907228e-18,
+              "peak_taxel_pa": 118483.7578125,
+              "contact_points": 369
+            },
+            "metrics": {
+              "pressure_mae_pa": 40880.05859375,
+              "loaded_mae_pa": 82188.765625,
+              "loaded_count": 9,
+              "zero_baseline_pa": 54.19688034057617,
+              "contact_iou": 0.0004546832373446499,
+              "peak_error_pa": 731682.875,
+              "force_mae_n": 1.0731920417263554,
+              "moment_mae_nm": 0.01439694575231172,
+              "vertex_mae_n": 0.31816382356307876,
+              "closure_mae_n": 1.1847110986709595,
+              "position_mae_m": 2.1404893388335693,
+              "effort_mae_n": 36.589203318380925,
+              "position_mae_rad": 1.2745170872314666,
+              "effort_mae_nm": 2.042450786824916
+            },
+            "predicted_endpoint_m": -0.003719080938026309,
+            "actual_endpoint_m": -0.00015506200242425836
+          }
+        ],
+        "predicted_change_m": 1.6111880540847778e-07,
+        "actual_change_m": -0.005586324880169349
+      }
+    ],
+    "branch_average": {
+      "pressure_mae_pa": 40416.099609375,
+      "loaded_mae_pa": 70095.88346354167,
+      "loaded_count": 10.833333333333334,
+      "zero_baseline_pa": 64.04928016662598,
+      "contact_iou": 0.0005597205015381807,
+      "peak_error_pa": 738142.7708333334,
+      "force_mae_n": 1.0768469769513414,
+      "moment_mae_nm": 0.014366510038023979,
+      "vertex_mae_n": 0.31663051381548546,
+      "closure_mae_n": 1.1911168694496155,
+      "position_mae_m": 2.1365137320366365,
+      "effort_mae_n": 36.642143078702304,
+      "position_mae_rad": 1.260211711842261,
+      "effort_mae_nm": 2.0507301706777135
+    }
+  },
+  "revised_audit": {
+    "seed": 7,
+    "sampling_steps": 8,
+    "source": "0f5680c4f50b27ea715bc385fb6414a6f9f5af7d7f19a0fc97fa1a7a9cf7da2c",
+    "urdf": "6754896fef5a0e40f41dc2ebe9a8a16982645233ab3f2929506a9d742bf8d5fd",
+    "base": "random-cosmos-smoke-v2",
+    "paired": [
+      {
+        "scene": {
+          "task": "press",
+          "stiffness": 72.0,
+          "gap_m": 0.0006,
+          "friction": 0.67
+        },
+        "branches": [
+          {
+            "mode": 0,
+            "verdict": {
+              "success": true,
+              "peak_force_n": 0.5645689002674122,
+              "max_travel_m": 0.007746614236052978,
+              "final_travel_m": 0.0056792563626389195,
+              "max_closure": 0.0,
+              "peak_taxel_pa": 101870.0546875,
+              "contact_points": 485
+            },
+            "metrics": {
+              "pressure_mae_pa": 37.34233474731445,
+              "loaded_mae_pa": 20249.576171875,
+              "loaded_count": 12,
+              "zero_baseline_pa": 74.91455078125,
+              "contact_iou": 0.5454545454545454,
+              "peak_error_pa": 29524.96875,
+              "force_mae_n": 0.09745892953411281,
+              "moment_mae_nm": 0.0008429637690715142,
+              "vertex_mae_n": 0.021448099396673713,
+              "closure_mae_n": 0.09709347784519196,
+              "position_mae_m": 0.000304436874033312,
+              "effort_mae_n": 0.3472438028073534,
+              "position_mae_rad": 0.004131544863458714,
+              "effort_mae_nm": 0.014746764339952872
+            },
+            "predicted_endpoint_m": 0.004022054839879274,
+            "actual_endpoint_m": 0.005571852665387716
+          },
+          {
+            "mode": 2,
+            "verdict": {
+              "success": false,
+              "peak_force_n": 0.6868005064780033,
+              "max_travel_m": 0.007746614236052978,
+              "final_travel_m": -0.00031033414162441055,
+              "max_closure": 0.0,
+              "peak_taxel_pa": 113613.53125,
+              "contact_points": 374
+            },
+            "metrics": {
+              "pressure_mae_pa": 61.1962776184082,
+              "loaded_mae_pa": 15524.404296875,
+              "loaded_count": 10,
+              "zero_baseline_pa": 50.388885498046875,
+              "contact_iou": 0.391304347826087,
+              "peak_error_pa": 16673.3671875,
+              "force_mae_n": 0.13231764577526986,
+              "moment_mae_nm": 0.0008920645063757642,
+              "vertex_mae_n": 0.026149193086755975,
+              "closure_mae_n": 0.09982522577047348,
+              "position_mae_m": 0.0004733912115467079,
+              "effort_mae_n": 0.4989312839153795,
+              "position_mae_rad": 0.004650073029386443,
+              "effort_mae_nm": 0.016444132501567094
+            },
+            "predicted_endpoint_m": 0.002927094232290983,
+            "actual_endpoint_m": -0.00017519797457419
+          }
+        ],
+        "predicted_change_m": -0.0010949606075882912,
+        "actual_change_m": -0.005747050639961906
+      },
+      {
+        "scene": {
+          "task": "release",
+          "stiffness": 72.0,
+          "gap_m": 0.0006,
+          "friction": 0.67
+        },
+        "branches": [
+          {
+            "mode": 0,
+            "verdict": {
+              "success": false,
+              "peak_force_n": 0.5645689002674122,
+              "max_travel_m": 0.007746614236052978,
+              "final_travel_m": 0.0056792563626389195,
+              "max_closure": 0.0,
+              "peak_taxel_pa": 101870.0546875,
+              "contact_points": 485
+            },
+            "metrics": {
+              "pressure_mae_pa": 35.390655517578125,
+              "loaded_mae_pa": 20341.560546875,
+              "loaded_count": 12,
+              "zero_baseline_pa": 74.91455078125,
+              "contact_iou": 0.5454545454545454,
+              "peak_error_pa": 27651.6171875,
+              "force_mae_n": 0.09262268952688119,
+              "moment_mae_nm": 0.0008540451683170879,
+              "vertex_mae_n": 0.020921215720371363,
+              "closure_mae_n": 0.09256885945796967,
+              "position_mae_m": 0.0002949919131691764,
+              "effort_mae_n": 0.3317070519187288,
+              "position_mae_rad": 0.004196031547871379,
+              "effort_mae_nm": 0.014042971396132843
+            },
+            "predicted_endpoint_m": 0.004011447075754404,
+            "actual_endpoint_m": 0.005571852665387716
+          },
+          {
+            "mode": 2,
+            "verdict": {
+              "success": true,
+              "peak_force_n": 0.6868005064780033,
+              "max_travel_m": 0.007746614236052978,
+              "final_travel_m": -0.00031033414162441055,
+              "max_closure": 0.0,
+              "peak_taxel_pa": 113613.53125,
+              "contact_points": 374
+            },
+            "metrics": {
+              "pressure_mae_pa": 59.738040924072266,
+              "loaded_mae_pa": 15891.794921875,
+              "loaded_count": 10,
+              "zero_baseline_pa": 50.388885498046875,
+              "contact_iou": 0.391304347826087,
+              "peak_error_pa": 14799.2421875,
+              "force_mae_n": 0.125227790418921,
+              "moment_mae_nm": 0.0008956621038566906,
+              "vertex_mae_n": 0.025458077395008837,
+              "closure_mae_n": 0.09534291177988052,
+              "position_mae_m": 0.0004723931121784176,
+              "effort_mae_n": 0.4930518128702734,
+              "position_mae_rad": 0.004646595347318544,
+              "effort_mae_nm": 0.015732986742677812
+            },
+            "predicted_endpoint_m": 0.002907479414716363,
+            "actual_endpoint_m": -0.00017519797457419
+          }
+        ],
+        "predicted_change_m": -0.0011039676610380411,
+        "actual_change_m": -0.005747050639961906
+      },
+      {
+        "scene": {
+          "task": "turn",
+          "stiffness": 72.0,
+          "gap_m": 0.0006,
+          "friction": 0.67
+        },
+        "branches": [
+          {
+            "mode": 0,
+            "verdict": {
+              "success": true,
+              "peak_force_n": 0.6399123410881323,
+              "max_travel_m": 0.007220773719444803,
+              "final_travel_m": 0.005493415615537743,
+              "max_closure": 6.938893903907228e-18,
+              "peak_taxel_pa": 109624.78125,
+              "contact_points": 485
+            },
+            "metrics": {
+              "pressure_mae_pa": 28.581254959106445,
+              "loaded_mae_pa": 17677.396484375,
+              "loaded_count": 12,
+              "zero_baseline_pa": 79.49192810058594,
+              "contact_iou": 0.6,
+              "peak_error_pa": 16248.484375,
+              "force_mae_n": 0.09145934617633557,
+              "moment_mae_nm": 0.0009936172864302266,
+              "vertex_mae_n": 0.02138778848331492,
+              "closure_mae_n": 0.09970811754465103,
+              "position_mae_m": 0.00029407114483304353,
+              "effort_mae_n": 0.31104596774573884,
+              "position_mae_rad": 0.004203610492788297,
+              "effort_mae_nm": 0.01479622646571775
+            },
+            "predicted_endpoint_m": 0.004204705357551575,
+            "actual_endpoint_m": 0.00543126287774509
+          },
+          {
+            "mode": 2,
+            "verdict": {
+              "success": false,
+              "peak_force_n": 0.6826059610179401,
+              "max_travel_m": 0.007220773719444803,
+              "final_travel_m": -0.00024309080458358956,
+              "max_closure": 6.938893903907228e-18,
+              "peak_taxel_pa": 118483.7578125,
+              "contact_points": 369
+            },
+            "metrics": {
+              "pressure_mae_pa": 50.85905075073242,
+              "loaded_mae_pa": 21296.80859375,
+              "loaded_count": 9,
+              "zero_baseline_pa": 54.19688034057617,
+              "contact_iou": 0.42857142857142855,
+              "peak_error_pa": 7397.4765625,
+              "force_mae_n": 0.1301614507636343,
+              "moment_mae_nm": 0.001071940389082249,
+              "vertex_mae_n": 0.026507700923933418,
+              "closure_mae_n": 0.10183688253164291,
+              "position_mae_m": 0.00045860813374363926,
+              "effort_mae_n": 0.46785218745199736,
+              "position_mae_rad": 0.004657401325718751,
+              "effort_mae_nm": 0.016675810784620267
+            },
+            "predicted_endpoint_m": 0.003128611482679844,
+            "actual_endpoint_m": -0.00015506200242425836
+          }
+        ],
+        "predicted_change_m": -0.0010760938748717308,
+        "actual_change_m": -0.005586324880169349
+      }
+    ],
+    "branch_average": {
+      "pressure_mae_pa": 45.51793575286865,
+      "loaded_mae_pa": 18496.923502604168,
+      "loaded_count": 10.833333333333334,
+      "zero_baseline_pa": 64.04928016662598,
+      "contact_iou": 0.4836815358554489,
+      "peak_error_pa": 18715.859375,
+      "force_mae_n": 0.11154130869919245,
+      "moment_mae_nm": 0.0009250488705222553,
+      "vertex_mae_n": 0.023645345834343037,
+      "closure_mae_n": 0.09772924582163493,
+      "position_mae_m": 0.00038298206491738275,
+      "effort_mae_n": 0.40830535111824523,
+      "position_mae_rad": 0.004414209434423688,
+      "effort_mae_nm": 0.015406482038444774
+    }
+  },
+  "interventions": {
+    "press-3": {
+      "success": false,
+      "peak_force_n": 1.2246212614652487,
+      "max_travel_m": 0.0107063534320809,
+      "final_travel_m": -0.0005487353850045001,
+      "max_closure": 0.0,
+      "peak_taxel_pa": 208559.296875,
+      "contact_points": 384
+    },
+    "press-2": {
+      "success": false,
+      "peak_force_n": 0.7163815873209127,
+      "max_travel_m": 0.0075803084739031745,
+      "final_travel_m": -0.0003039278568405365,
+      "max_closure": 0.0,
+      "peak_taxel_pa": 122339.5,
+      "contact_points": 380
+    },
+    "press-1": {
+      "success": true,
+      "peak_force_n": 0.7440240818474747,
+      "max_travel_m": 0.009826647396346111,
+      "final_travel_m": 0.007683155014754268,
+      "max_closure": 0.0,
+      "peak_taxel_pa": 146960.3125,
+      "contact_points": 489
+    },
+    "release-1": {
+      "success": false,
+      "peak_force_n": 0.7440240818474747,
+      "max_travel_m": 0.009826647396346111,
+      "final_travel_m": 0.007683155014754268,
+      "max_closure": 0.0,
+      "peak_taxel_pa": 146960.3125,
+      "contact_points": 489
+    },
+    "turn-2": {
+      "success": false,
+      "peak_force_n": 0.7161728457194091,
+      "max_travel_m": 0.007113210552130646,
+      "final_travel_m": -0.00025937395040318435,
+      "max_closure": 6.938893903907228e-18,
+      "peak_taxel_pa": 127691.5859375,
+      "contact_points": 378
+    },
+    "turn": {
+      "success": true,
+      "peak_force_n": 0.6484035300935174,
+      "max_travel_m": 0.007113210552130646,
+      "final_travel_m": 0.005457529847882115,
+      "max_closure": 6.938893903907228e-18,
+      "peak_taxel_pa": 118313.0,
+      "contact_points": 489
+    },
+    "release-3": {
+      "success": true,
+      "peak_force_n": 1.2246212614652487,
+      "max_travel_m": 0.0107063534320809,
+      "final_travel_m": -0.0005487353850045001,
+      "max_closure": 0.0,
+      "peak_taxel_pa": 208559.296875,
+      "contact_points": 384
+    },
+    "turn-1": {
+      "success": true,
+      "peak_force_n": 0.8061490675655482,
+      "max_travel_m": 0.009661588835239023,
+      "final_travel_m": 0.0077209100568518315,
+      "max_closure": 1.0408340855860843e-17,
+      "peak_taxel_pa": 159022.515625,
+      "contact_points": 489
+    },
+    "release": {
+      "success": false,
+      "peak_force_n": 0.5608014248093288,
+      "max_travel_m": 0.0075803084739031745,
+      "final_travel_m": 0.005605899930088049,
+      "max_closure": 0.0,
+      "peak_taxel_pa": 110644.390625,
+      "contact_points": 489
+    },
+    "turn-3": {
+      "success": false,
+      "peak_force_n": 1.2208253734796404,
+      "max_travel_m": 0.010512393193589343,
+      "final_travel_m": -0.0004908614775255918,
+      "max_closure": 1.0408340855860843e-17,
+      "peak_taxel_pa": 214863.609375,
+      "contact_points": 382
+    },
+    "release-2": {
+      "success": true,
+      "peak_force_n": 0.7163815873209127,
+      "max_travel_m": 0.0075803084739031745,
+      "final_travel_m": -0.0003039278568405365,
+      "max_closure": 0.0,
+      "peak_taxel_pa": 122339.5,
+      "contact_points": 380
+    },
+    "press": {
+      "success": true,
+      "peak_force_n": 0.5608014248093288,
+      "max_travel_m": 0.0075803084739031745,
+      "final_travel_m": 0.005605899930088049,
+      "max_closure": 0.0,
+      "peak_taxel_pa": 110644.390625,
+      "contact_points": 489
+    }
+  }
+}

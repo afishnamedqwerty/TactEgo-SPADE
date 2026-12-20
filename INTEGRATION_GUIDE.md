@@ -1,8 +1,8 @@
 # Tactile-SPADE Third-Party Integration Guide (v1.0 & v2.0)
 
-This guide walks you step-by-step through connecting **every third-party perception model, physics engine, foundation model, vector store, NVIDIA Cosmos service, and physical robot hardware driver** to **Tactile-SPADE**.
+For the native two-pad study, use the [continual experiment instructions](README.md#run-the-contact-experiment). This earlier guide records proposed integrations and offline examples. A configured endpoint or installed package establishes neither execution nor calibration. Keep the examples disconnected from hardware. The [research review](thesis_review.md) identifies the paths that were tested.
 
-Out of the box, Tactile-SPADE runs completely self-contained with mathematically verified local surrogates and native OpenUSD/MJCF/Drake SDF compilers. Every external integration is **opt-in and declarative** via [`configs/integrations.yaml`](configs/integrations.yaml), and can be audited at any time with:
+Inspect legacy dependency discovery with the following command.
 
 ```bash
 .venv/bin/python -m tactile_spade.cli check-integrations
@@ -221,8 +221,8 @@ To target a different robot hand (Shadow Hand, LEAP Hand, custom tactile hand) o
 2. Point `robot.urdf_path` in `configs/default_pipeline.yaml` (or `RobotEmbodimentIR.urdf_path` in `SceneTaskIR`) to your URDF.
 3. Stage 2 automatically recomputes the SHA-256 `urdf_hash` and the Sinkhorn OT correspondence matrix $\mathbf{W}_{\text{MANO}\to\text{URDF}}$ once for the new morphology.
 
-### 7.2 Real-Time Hard Safety Shield (`ControlBarrierSafetyShield`)
-Wrap **every** physical robot action command inside the OSQP Control Barrier Function (CBF) safety filter before sending joint/impedance commands over ROS 2:
+### 7.2 Offline filter regression (`ControlBarrierSafetyShield`)
+Keep the example offline. The simplified barrier dynamics have no hardware validation. Infeasible or invalid solutions must abort the trial.
 
 ```python
 import numpy as np
@@ -240,7 +240,7 @@ state = SafetyStateSnapshot(
     zmp_x_bounds=(-0.12, 0.12),
 )
 safe_cmd = shield.filter_action(raw_policy_action, state)
-send_to_robot_controller(safe_cmd.safe_action)
+print(safe_cmd.intervened, safe_cmd.override_norm)
 ```
 
 ### 7.3 Closing the Real-to-Sim-to-Real Loop (`RealToSimCalibrator`)

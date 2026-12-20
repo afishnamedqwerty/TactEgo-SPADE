@@ -79,7 +79,14 @@ class ControlBarrierSafetyShield:
     ) -> CBFShieldResult:
         u_des = np.asarray(u_policy, dtype=np.float64).ravel()
         n = u_des.size
-        assert n >= 4, "CBF shield expects action vector with at least 4 components [vx, vy, vz, grip]"
+        telemetry = [state.current_pressure_pa, state.fragility_ceiling_pa,
+                     state.current_von_mises_pa, state.max_von_mises_pa,
+                     state.current_rcm_dev_m, state.max_rcm_dev_m,
+                     state.current_zmp_x, *state.zmp_x_bounds]
+        if (n < 4 or not 0 <= grip_idx < n or not 0 <= lateral_idx < n
+                or not np.isfinite(u_des).all() or not np.isfinite(telemetry).all()
+                or state.zmp_x_bounds[0] > state.zmp_x_bounds[1]):
+            raise ValueError("invalid filter inputs")
 
         P = 2.0 * np.eye(n, dtype=np.float64)
         q_lin = -2.0 * u_des
@@ -100,7 +107,7 @@ class ControlBarrierSafetyShield:
         if u_des[grip_idx] > u_grip_max_p:
             active_barriers.append("fragility_pressure_cbf")
         r_p = np.zeros(n); r_p[grip_idx] = 1.0
-        rows.append(r_p); l_vals.append(-1.0); u_vals.append(max(-1.0, min(1.0, u_grip_max_p)))
+        rows.append(r_p); l_vals.append(-1.0); u_vals.append(u_grip_max_p)
 
         # Barrier 2: h_t = sigma_tear - sigma_vM >= 0 => u_grip <= (gamma_t * h_t) / k_t
         if state.max_von_mises_pa < 1e8:
@@ -109,7 +116,7 @@ class ControlBarrierSafetyShield:
             if u_des[grip_idx] > u_grip_max_t:
                 active_barriers.append("tissue_von_mises_cbf")
             r_t = np.zeros(n); r_t[grip_idx] = 1.0
-            rows.append(r_t); l_vals.append(-1.0); u_vals.append(max(-1.0, min(1.0, u_grip_max_t)))
+            rows.append(r_t); l_vals.append(-1.0); u_vals.append(u_grip_max_t)
 
         # Barrier 3: Surgical RCM corridor h_rcm = d_max - d_rcm >= 0 => bound lateral deflection speed
         if state.max_rcm_dev_m < 0.1:
@@ -128,17 +135,13 @@ class ControlBarrierSafetyShield:
             active_barriers.append("bipedal_zmp_balance_cbf")
         r_zmp = np.zeros(n); r_zmp[lateral_idx] = 1.0
         rows.append(r_zmp)
-        l_vals.append(max(-1.0, min(1.0, u_x_min)))
-        u_vals.append(max(-1.0, min(1.0, u_x_max)))
+        l_vals.append(u_x_min)
+        u_vals.append(u_x_max)
 
-        # Ensure lower <= upper cleanly even when already past a barrier (pushes strictly back inside safe set!)
         l_arr = np.asarray(l_vals, dtype=np.float64)
         u_arr = np.asarray(u_vals, dtype=np.float64)
-        conflict = l_arr > u_arr
-        if np.any(conflict):
-            mid = 0.5 * (l_arr[conflict] + u_arr[conflict])
-            l_arr[conflict] = mid
-            u_arr[conflict] = mid
+        if np.any(l_arr > u_arr):
+            raise RuntimeError("infeasible filter bounds, no command")
 
         prob = osqp.OSQP()
         prob.setup(
@@ -149,9 +152,17 @@ class ControlBarrierSafetyShield:
             u=u_arr,
             verbose=False,
             max_iter=300,
+            eps_abs=1e-8,
+            eps_rel=1e-8,
         )
         res = prob.solve(raise_error=False)
-        u_safe = res.x if (res.x is not None and np.all(np.isfinite(res.x))) else np.clip(u_des, -1.0, 1.0)
+        if res.info.status != "solved" or res.x is None or not np.isfinite(res.x).all():
+            raise RuntimeError(f"filter returned {res.info.status}, no command")
+        u_safe = res.x.astype(np.float32)
+        values = np.vstack(rows) @ u_safe
+        if (np.any(np.abs(u_safe) > 1) or np.any(values < l_arr - 1e-6)
+                or np.any(values > u_arr + 1e-6)):
+            raise RuntimeError("filter residual out of bounds, no command")
         override_norm = float(np.linalg.norm(u_safe - u_des))
 
         return CBFShieldResult(

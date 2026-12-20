@@ -1,0 +1,15 @@
+<robot name="tactego_probe">
+  <link name="base"/>
+  <link name="finger">
+    <inertial><mass value="0.08"/><inertia ixx=".0001" iyy=".0001" izz=".0001"/></inertial>
+    <collision><geometry><sphere radius=".012"/></geometry></collision>
+  </link>
+  <joint name="drive" type="prismatic">
+    <parent link="base"/><child link="finger"/><axis xyz="1 0 0"/>
+    <origin xyz="0 0 .22"/><limit lower="-.01" upper=".04" effort="60" velocity="1"/>
+  </joint>
+  <tactile_pads grid_h="8" grid_w="8">
+    <pad id="0" name="index_tip_pad" link="finger" region="distal_index"
+         origin=".012 0 0" normal="1 0 0" size=".018 .018"/>
+  </tactile_pads>
+</robot>
